@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ARTICLES } from '../../data/articles/index';
+import type { ArticleItem } from '../../data/articles/index';
+import { FEATURED_BRAND } from '../../data/brands/index';
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleItem;
+}
+
+const { article } = Astro.props;
+const relatedArticles = ARTICLES.filter((a) => a.slug !== article.slug && a.category === article.category).slice(0, 3);
+const fallbackRelated = relatedArticles.length > 0 ? relatedArticles : ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    inLanguage: 'zh-CN',
+    author: { '@type': 'Organization', name: '梯子优选' },
+    publisher: {
+      '@type': 'Organization',
+      name: '梯子优选',
+      logo: { '@type': 'ImageObject', url: 'https://tizipick.blog/images/logo-square.svg' },
+    },
+    mainEntityOfPage: `https://tizipick.blog/articles/${article.slug}/`,
+  },
+];
+
+if (article.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={article.seoTitle}
+  description={article.description}
+  ogType="article"
+  jsonLd={schemas}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: '首页', href: '/' },
+          { label: '原创文章', href: '/articles/' },
+          { label: article.title },
+        ]}
+      />
+
+      <div class="content-layout">
+        <article class="prose">
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.75rem;">
+            <span class="tag tag-blue">{article.categoryLabel}</span>
+            <span style="font-size:0.86rem;color:var(--text-muted);">
+              更新日期：{article.updatedAt} · 预计阅读 {article.readingMinutes} 分钟
+            </span>
+          </div>
+
+          <h1>{article.title}</h1>
+          <p style="font-size:1.05rem;color:var(--text-primary);background:var(--bg-subtle);padding:1rem 1.2rem;border-radius:var(--radius-md);border-left:4px solid var(--brand-blue);">
+            {article.summary}
+          </p>
+
+          <nav class="article-toc card" aria-label="文章目录" style="margin:1.25rem 0;padding:1rem 1.2rem;background:var(--bg-page);">
+            <strong style="display:block;font-size:0.95rem;margin-bottom:0.5rem;">本文目录</strong>
+            <ol style="margin:0;padding-left:1.25rem;display:grid;gap:0.25rem;font-size:0.88rem;">
+              {article.sections.map((sec, idx) => (
+                <li><a href={`#sec-${idx}`}>{sec.heading}</a></li>
+              ))}
+            </ol>
+          </nav>
+
+          {article.sections.map((sec, idx) => (
+            <section>
+              <h2 id={`sec-${idx}`}>{sec.heading}</h2>
+              {sec.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+              {sec.bullets && (
+                <ul>
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {sec.table && (
+                <div class="table-wrap" style="margin:1rem 0;">
+                  <table>
+                    <thead>
+                      <tr>
+                        {sec.table.headers.map((h) => <th>{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((r) => (
+                        <tr>
+                          {r.map((cell) => <td>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))}
+
+          {article.faqs.length > 0 && (
+            <section>
+              <h2>常见问题解答（FAQ）</h2>
+              <div class="faq-list">
+                {article.faqs.map((f, i) => (
+                  <details class="faq-item" open={i === 0}>
+                    <summary>
+                      <span>{f.question}</span>
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p style="margin:0;font-size:0.93rem;">{f.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section>
+            <h2>相关推荐阅读</h2>
+            <div class="grid-3">
+              {fallbackRelated.map((ra) => (
+                <a href={`/articles/${ra.slug}/`} class="card" style="display:block;">
+                  <span class="tag">{ra.categoryLabel}</span>
+                  <h3 style="margin-top:0.55rem;font-size:0.98rem;">{ra.title}</h3>
+                </a>
+              ))}
+            </div>
+          </section>
+        </article>
+
+        <aside style="display:grid;gap:1.15rem;">
+          <div class="card card-featured">
+            <h3 style="font-size:1.05rem;">重点品牌：{FEATURED_BRAND.name}</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.85rem;">
+              支持 Clash Verge Rev、Shadowrocket 与 sing-box 全平台标准订阅。
+            </p>
+            <div style="display:grid;gap:0.5rem;">
+              <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary btn-sm">查看品牌档案</a>
+              <a href={FEATURED_BRAND.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
+                访问官网入口
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.05rem;">本文相关站内导航</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              {article.relatedLinks.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

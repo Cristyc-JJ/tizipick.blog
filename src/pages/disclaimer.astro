@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="免责声明 | 梯子优选"
+  description="梯子优选（tizipick.blog）免责声明与外部推广链接披露说明。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '免责声明' }]} />
+      <div class="prose" style="max-width:76ch;">
+        <h1>免责声明与商业披露</h1>
+        <ul>
+          <li><strong>第三方服务独立性：</strong>本站收录的 12 家机场品牌均由各自独立运营，本站不参与其服务器运维、账单结算或售后服务。</li>
+          <li><strong>价格与规则变动：</strong>各品牌的套餐价格、流量额度、倍率与退款条款可能随时调整，下单前请务必以官网控制台实时显示为准。</li>
+          <li><strong>商业合作披露：</strong>本站部分官网入口链接可能包含推广参数（如重点展示品牌边缘节点及部分收录品牌），用于支持本站持续维护更新，但不会因此虚构任何测速数据或排名。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

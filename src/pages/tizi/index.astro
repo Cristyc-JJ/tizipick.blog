@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { FEATURED_BRAND } from '../../data/brands/index';
+
+const subTopics = [
+  { title: '2026 梯子推荐', href: '/tizi/2026/', desc: '聚焦 2026 年主流协议（VLESS/Hysteria2）、BGP 中转与多端客户端配置策略。' },
+  { title: '2027 梯子推荐', href: '/tizi/2027/', desc: '面向 2027 年的长期稳定选型标准：内核升级、抗封锁能力与备用方案规划。' },
+  { title: '稳定梯子推荐', href: '/tizi/stable/', desc: '从晚高峰丢包率、专线架构与多线入口判断真正稳定的梯子服务。' },
+  { title: '便宜梯子推荐', href: '/tizi/cheap/', desc: '低预算入门怎么选：辨别超低价陷阱、月付试错与一次性流量包对比。' },
+  { title: '高性价比梯子', href: '/tizi/value/', desc: '按实际有效流量成本（含倍率折算）评估真正划算的中坚档位方案。' },
+  { title: '梯子选购指南', href: '/tizi/guide/', desc: '新手购买前必查 6 项清单：入口核验、设备数、倍率与售后退款规则。' },
+];
+---
+
+<BaseLayout
+  title="梯子推荐怎么选？从稳定性、价格到客户端的完整指南 | 梯子优选"
+  description="梯子优选梯子推荐专题总览：从稳定性、价格预算、性价比、2026/2027 年度选型与客户端适配拆解梯子推荐怎么选，直达边缘节点与 12 家品牌档案。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '梯子推荐' }]} />
+      <h1>梯子推荐怎么选？从稳定性、价格到客户端的完整指南</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        不同用户对“好用”的定义完全不同：有人追求晚高峰零丢包，有人只看重月付低门槛，有人只需要稳定访问 AI 工具。请根据你的核心诉求进入下方对应专题。
+      </p>
+
+      <div class="grid-3" style="margin-bottom:2.5rem;">
+        {subTopics.map((t) => (
+          <a href={t.href} class="card" style="display:block;">
+            <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">{t.title}</h2>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">{t.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <h2>重点商业展示品牌</h2>
+      <div style="max-width:540px;margin-top:1rem;">
+        <BrandCard brand={FEATURED_BRAND} showFullDetails={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

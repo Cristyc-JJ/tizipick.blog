@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="代理协议百科：SSR、Shadowsocks、V2Ray、VMess、VLESS、REALITY、Trojan 与 Hysteria2 | 梯子优选"
+  description="系统介绍主流跨境代理协议演进：从 SSR、Shadowsocks、V2Ray/VMess 到现代 VLESS-REALITY、Trojan 与 Hysteria2 的技术特点与客户端支持。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '网络知识', href: '/knowledge/' }, { label: '代理协议百科' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>现代代理协议百科：从 SSR 到 VLESS 与 Hysteria2</h1>
+          <p>选择梯子服务时，节点列表背后依赖的是不同的传输与加密协议。以下是目前常见协议的定位与技术差异：</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>协议名称</th>
+                  <th>传输特征</th>
+                  <th>核心优势</th>
+                  <th>典型适用环境</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SSR / Shadowsocks</strong></td>
+                  <td>轻量流加密（TCP/UDP）</td>
+                  <td>加解密开销极低、硬件负载小</td>
+                  <td>IEPL/IPLC 专线中转后端</td>
+                </tr>
+                <tr>
+                  <td><strong>V2Ray / VMess</strong></td>
+                  <td>时间同步校验 + 多传输层</td>
+                  <td>生态成熟、支持 WebSocket/gRPC 承载</td>
+                  <td>中转服务器与通用兼容场景</td>
+                </tr>
+                <tr>
+                  <td><strong>VLESS + REALITY</strong></td>
+                  <td>无冗余加密 + 真实 TLS 握手借用</td>
+                  <td>抗特征识别强、无需自备域名证书</td>
+                  <td>2026–2027 主流公网与混合线路</td>
+                </tr>
+                <tr>
+                  <td><strong>Trojan</strong></td>
+                  <td>标准 HTTPS (TLS 443) 伪装</td>
+                  <td>流量特征贴近正常网页访问、稳定可靠</td>
+                  <td>常规跨境办公与高兼容需求</td>
+                </tr>
+                <tr>
+                  <td><strong>Hysteria2</strong></td>
+                  <td>基于 QUIC (UDP) + Brutal 拥塞控制</td>
+                  <td>高丢包跨洋环境下吞吐表现优异</td>
+                  <td>补充高速下载（需防运营商 UDP 限速）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>客户端内核兼容性提示</h2>
+          <p>如需完整支持 VLESS-REALITY 与 Hysteria2，请务必使用基于 <strong>Mihomo</strong>（如 Clash Verge Rev、FlClash）或 <strong>sing-box</strong>、最新版 Shadowrocket、v2rayN 的客户端。</p>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="font-size:1.05rem;">相关深度文章</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/articles/lt-31-matching-protocols-to-clients/">代理协议与客户端支持范围核对</a></li>
+              <li><a href="/articles/pillar-07-device-subscription-matrix/">四端订阅兼容矩阵（支柱）</a></li>
+              <li><a href="/clients/mihomo/">Mihomo 内核专题</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

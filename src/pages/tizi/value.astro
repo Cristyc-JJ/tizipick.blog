@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="高性价比梯子推荐：综合有效流量成本、线路质量与设备数 | 梯子优选"
+  description="什么是真正的高性价比梯子？通过实际可用流量公式、多设备同时在线上限与晚高峰可用率综合评估，帮你选出最划算的方案。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '梯子推荐', href: '/tizi/' }, { label: '高性价比梯子' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>高性价比梯子推荐：用“有效成本”衡量套餐价值</h1>
+          <p>性价比不等于绝对低价，而是<strong>单位真实可用流量 × 晚高峰可用率 × 多设备支持数</strong>的综合最优解。</p>
+          <h2>计算高性价比的三个步骤</h2>
+          <ol>
+            <li><strong>还原有效流量：</strong>用套餐标称流量除以你常用地区节点的倍率（优先寻找常用节点为 1.0x 的品牌）。</li>
+            <li><strong>核算单台设备分摊：</strong>如果一个账号允许手机、电脑同时在线，相当于一人多端共享，无需重复购买。</li>
+            <li><strong>同周期横向比较：</strong>坚持月付比月付、年付比年付，不拿年付折算价对比月付价。</li>
+          </ol>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+            <a href="/articles/lt-01-nominal-vs-effective-traffic/" class="btn btn-primary">查看标称与实际流量对应</a>
+            <a href="/compare/" class="btn btn-secondary">使用品牌横向对比工具</a>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <h3 style="font-size:1.05rem;">相关专题</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/tizi/stable/">稳定梯子推荐</a></li>
+              <li><a href="/tizi/cheap/">便宜梯子推荐</a></li>
+              <li><a href="/airports/bianyuan-jiedian/">边缘节点品牌档案</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

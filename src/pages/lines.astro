@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { BRANDS } from '../data/brands/index';
+---
+
+<BaseLayout
+  title="梯子线路怎么选？IPLC、IEPL 与 BGP 架构解析及品牌对照 | 梯子优选"
+  description="梯子优选线路图鉴：解析 IPLC、IEPL 专线与 BGP 中转架构原理，汇总 12 家机场品牌线路类型、节点覆盖地区与协议支持。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '线路图鉴' }]} />
+      <h1>梯子线路怎么选？IPLC、IEPL 与 BGP 架构解析及品牌对照</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        看懂线路标签不等于盲目迷信速度。本页拆解 IPLC、IEPL 与 BGP 中转的技术差异，并对照 12 家品牌当前公开的线路架构与协议清单。
+      </p>
+
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="card">
+          <span class="tag tag-blue">IPLC</span>
+          <h2 style="margin-top:0.6rem;font-size:1.12rem;">国际私用出租线路</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">点对点跨境内网专线，不经过拥堵的公网国际出口路由，晚高峰丢包率与抖动通常更低。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">IEPL</span>
+          <h2 style="margin-top:0.6rem;font-size:1.12rem;">国际以太网专线</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">基于以太网二层架构的跨境专线，带宽调度灵活，是目前专线机场普遍采用的传输方式。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">BGP 中转</span>
+          <h2 style="margin-top:0.6rem;font-size:1.12rem;">三网多线入口优化</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">国内入口机房同时接入电信、联通、移动 BGP 路由，解决不同运营商跨网接入绕行问题。</p>
+        </div>
+      </div>
+
+      <h2>12 家品牌公开线路架构与协议总表</h2>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>公开线路架构</th>
+              <th>覆盖地区参考</th>
+              <th>代理协议</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td><strong><a href={`/airports/${b.slug}/`}>{b.name}</a></strong></td>
+                <td>{b.lineArchitecture}</td>
+                <td>{b.regions.join('、')}</td>
+                <td>{b.protocols.join(' / ')}</td>
+                <td><a href={`/airports/${b.slug}/`}>查看档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BRANDS } from '../../data/brands/index';
+
+const brandPayload = BRANDS.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  positioning: b.positioning,
+  officialUrl: b.officialUrl,
+  startingPrice: b.plans[0]?.monthlyPrice ? `¥${b.plans[0].monthlyPrice}/月起` : '以官网为准',
+  lineArchitecture: b.lineArchitecture || '以官网公告为准',
+  protocols: b.protocols?.join(' / ') || '主流标准协议',
+  deviceLimit: b.deviceLimit || '以官网说明为准',
+  ai: b.aiCompatibility || '支持常用 AI 工具',
+  streaming: b.streamingCompatibility || '支持主流流媒体',
+  clients: b.clientCompatibility.join('、'),
+  scenarios: b.scenarios.join('、'),
+  verified: b.lastVerifiedAt,
+}));
+---
+
+<BaseLayout
+  title="机场品牌横向对比工具：12 家品牌参数与支持平台对照 | 梯子优选"
+  description="使用梯子优选品牌横向对比工具，选择任意两家机场品牌对比官网入口状态、Windows/macOS/iOS/Android 支持情况与适用场景。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '套餐价格', href: '/plans/' }, { label: '品牌横向对比' }]} />
+      <h1>机场品牌横向对比工具</h1>
+      <p style="max-width:70ch;color:var(--text-muted);margin-bottom:1.5rem;">
+        从已收录的 12 家品牌中任选两家，快速对比其定位、多平台客户端适配情况、适用场景与官方注册入口。
+      </p>
+
+      <div class="card" style="margin-bottom:2rem;">
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+          <div>
+            <label for="brand-a" style="display:block;font-weight:700;margin-bottom:0.4rem;">选择品牌 A</label>
+            <select id="brand-a" style="width:100%;padding:0.6rem;border:1px solid var(--border-strong);border-radius:8px;font-size:0.95rem;">
+              {BRANDS.map((b, i) => (
+                <option value={b.slug} selected={i === 0}>{String(b.order).padStart(2, '0')}. {b.name}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="brand-b" style="display:block;font-weight:700;margin-bottom:0.4rem;">选择品牌 B</label>
+            <select id="brand-b" style="width:100%;padding:0.6rem;border:1px solid var(--border-strong);border-radius:8px;font-size:0.95rem;">
+              {BRANDS.map((b, i) => (
+                <option value={b.slug} selected={i === 1}>{String(b.order).padStart(2, '0')}. {b.name}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="compare-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th id="col-a-name">边缘节点</th>
+                <th id="col-b-name">极连云</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>12 家品牌全量参数速查表</h2>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>适用场景</th>
+              <th>兼容客户端</th>
+              <th>核验日期</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>{String(b.order).padStart(2, '0')}</td>
+                <td><strong><a href={`/airports/${b.slug}/`}>{b.name}</a></strong></td>
+                <td>{b.scenarios.join('、')}</td>
+                <td>{b.clientCompatibility.slice(0, 4).join(' / ')}</td>
+                <td>{b.lastVerifiedAt}</td>
+                <td>
+                  <a href={`/airports/${b.slug}/`}>详情</a> ·{' '}
+                  <a href={b.officialUrl} target="_blank" rel="noopener noreferrer nofollow">官网</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ brandPayload }}>
+    (function () {
+      const selA = document.getElementById('brand-a');
+      const selB = document.getElementById('brand-b');
+      const colA = document.getElementById('col-a-name');
+      const colB = document.getElementById('col-b-name');
+      const tbody = document.getElementById('compare-tbody');
+      if (!selA || !selB || !tbody) return;
+
+      function render() {
+        const a = brandPayload.find((x) => x.slug === selA.value) || brandPayload[0];
+        const b = brandPayload.find((x) => x.slug === selB.value) || brandPayload[1];
+        colA.textContent = a.name;
+        colB.textContent = b.name;
+
+        const rows = [
+          ['品牌定位', a.positioning, b.positioning],
+          ['参考起步价', a.startingPrice, b.startingPrice],
+          ['线路架构', a.lineArchitecture, b.lineArchitecture],
+          ['代理协议', a.protocols, b.protocols],
+          ['多设备限制', a.deviceLimit, b.deviceLimit],
+          ['AI 工具兼容', a.ai, b.ai],
+          ['流媒体兼容', a.streaming, b.streaming],
+          ['兼容客户端', a.clients, b.clients],
+          ['适用场景', a.scenarios, b.scenarios],
+          ['入口核验日期', a.verified, b.verified],
+        ];
+
+        tbody.innerHTML =
+          rows
+            .map(
+              ([label, va, vb]) =>
+                `<tr><th>${label}</th><td>${va}</td><td>${vb}</td></tr>`
+            )
+            .join('') +
+          `<tr><th>官方入口</th><td><a href="${a.officialUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">访问${a.name}</a></td><td><a href="${b.officialUrl}" target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">访问${b.name}</a></td></tr>`;
+      }
+
+      selA.addEventListener('change', render);
+      selB.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <defs>
+    <linearGradient id="hz-bg" x1="4" y1="4" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="hz-step" x1="14" y1="40" x2="42" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="48" height="48" rx="12" fill="url(#hz-bg)"/>
+  <path d="M14 39H24V30H33V21H42" stroke="url(#hz-step)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 23L29 15L40 21" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75"/>
+  <circle cx="14" cy="39" r="3" fill="#FFFFFF"/>
+  <circle cx="24" cy="30" r="2.6" fill="#38BDF8"/>
+  <circle cx="42" cy="21" r="3.2" fill="#FFFFFF"/>
+  <circle cx="29" cy="15" r="2.2" fill="#7DD3FC"/>
+  <text x="64" y="34" fill="#0F172A" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="24" font-weight="800" letter-spacing="1.5">梯子优选</text>
+  <text x="65" y="47" fill="#64748B" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10" font-weight="600" letter-spacing="0.8">2026–2027 梯子推荐与品牌资料库</text>
+</svg>

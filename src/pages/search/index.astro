@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="站内搜索：检索梯子推荐、12 家品牌档案与技术文章 | 梯子优选"
+  description="使用梯子优选 Pagefind 全文检索引擎，快速查找机场品牌档案、客户端教程、网络协议百科与故障排查指南。"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+      <h1>站内全文检索</h1>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">
+        支持搜索机场品牌名称（如“边缘节点”）、客户端（如“Clash Verge Rev”“Shadowrocket”）及网络技术关键词。
+      </p>
+
+      <div class="card">
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+        <div id="search"></div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          translations: {
+            placeholder: '输入关键词搜索：边缘节点、Clash Verge Rev、IEPL、月付...',
+            zero_results: '未找到与 [SEARCH_TERM] 相关的结果，请尝试更换关键词。',
+          },
+        });
+        const q = new URLSearchParams(window.location.search).get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      }
+    });
+  </script>
+</BaseLayout>

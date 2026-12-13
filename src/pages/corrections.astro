@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="内容纠错与资料补充 | 梯子优选"
+  description="如发现梯子优选收录的机场官网入口失效、客户端教程步骤过时或技术描述有误，欢迎通过纠错说明提交核对。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '内容纠错' }]} />
+      <div class="prose" style="max-width:76ch;">
+        <h1>内容纠错与资料补充机制</h1>
+        <p>网络服务入口、客户端版本与协议规则变化较快。梯子优选高度重视资料准确性，以下情况欢迎反馈核对：</p>
+        <ul>
+          <li>某品牌官网线路检测入口无法打开或发生域名迁移；</li>
+          <li>客户端（如 Clash Verge Rev、Shadowrocket、sing-box）新版本界面路径调整；</li>
+          <li>已登录品牌控制台并可提供真实官方套餐截图用于补充数据库缺失字段。</li>
+        </ul>
+        <p>本站内部维护有《品牌资料缺失与核验审计清单》，核实无误后将同步更新至统一品牌数据源并记录在<a href="/changelog/">更新记录</a>中。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

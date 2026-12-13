@@ -1,0 +1,86 @@
+cluster,keyword,intent,target_url,priority
+A-首页核心,梯子优选,品牌词,/,P0
+A-首页核心,梯子推荐,核心专题,/,P0
+A-首页核心,2026 梯子推荐,核心专题,/tizi/2026/,P0
+A-首页核心,2027 梯子推荐,核心专题,/tizi/2027/,P0
+A-首页核心,梯子推荐指南,选购指南,/tizi/,P0
+A-首页核心,梯子选择指南,选购指南,/tizi/guide/,P0
+A-首页核心,梯子品牌推荐,品牌集合,/airports/,P0
+B-梯子专题,稳定梯子推荐,稳定性需求,/tizi/stable/,P0
+B-梯子专题,便宜梯子推荐,低预算需求,/tizi/cheap/,P0
+B-梯子专题,高性价比梯子,性价比需求,/tizi/value/,P0
+B-梯子专题,好用的梯子推荐,综合体验,/tizi/,P1
+B-梯子专题,梯子排行榜,对比筛选,/tizi/,P1
+B-梯子专题,梯子品牌大全,目录检索,/airports/,P1
+B-梯子专题,梯子选购指南,决策方法,/tizi/guide/,P0
+B-梯子专题,梯子套餐比较,价格对比,/plans/,P0
+B-梯子专题,月付梯子推荐,低风险试错,/plans/#monthly,P1
+B-梯子专题,年付梯子推荐,长期成本,/plans/#annual,P1
+B-梯子专题,长期使用梯子怎么选,长期决策,/articles/long-term-tizi-guide/,P1
+C-机场专题,机场推荐,核心专题,/airports/recommend/,P0
+C-机场专题,机场排行榜,目录对比,/airports/recommend/,P1
+C-机场专题,机场评测,评测索引,/reviews/,P0
+C-机场专题,机场品牌大全,品牌数据库,/airports/,P0
+C-机场专题,机场节点推荐,线路选择,/knowledge/network/,P1
+C-机场专题,机场套餐价格,价格中心,/plans/,P0
+C-机场专题,机场线路介绍,线路百科,/knowledge/network/,P1
+C-机场专题,机场订阅教程,订阅指南,/knowledge/subscribe/,P1
+C-机场专题,机场流量倍率,计费规则,/articles/traffic-multiplier-explained/,P1
+C-机场专题,机场月付推荐,月付方案,/plans/#monthly,P1
+C-机场专题,机场年付推荐,年付方案,/plans/#annual,P1
+D-边缘节点,边缘节点,品牌直达,/airports/bianyuan-jiedian/,P0
+D-边缘节点,边缘节点机场,品牌检索,/airports/bianyuan-jiedian/,P0
+D-边缘节点,边缘节点评测,深度评测,/airports/bianyuan-jiedian/,P0
+D-边缘节点,边缘节点套餐,套餐查询,/airports/bianyuan-jiedian/#plans,P0
+D-边缘节点,边缘节点价格,价格查询,/airports/bianyuan-jiedian/#plans,P0
+D-边缘节点,边缘节点官网,官网入口,/airports/bianyuan-jiedian/#official,P0
+D-边缘节点,边缘节点注册,注册指引,/airports/bianyuan-jiedian/#official,P0
+D-边缘节点,边缘节点订阅,订阅配置,/articles/edgenova-plans-and-traffic-rules/,P0
+D-边缘节点,边缘节点节点介绍,节点线路,/articles/edgenova-brand-introduction/,P0
+D-边缘节点,边缘节点线路,线路解析,/airports/bianyuan-jiedian/#network,P0
+D-边缘节点,边缘节点 Clash,客户端配置,/clients/clash-verge-rev/,P0
+D-边缘节点,边缘节点使用教程,入门教程,/articles/edgenova-brand-introduction/,P0
+E-客户端,Clash,客户端总览,/clients/,P0
+E-客户端,Clash Verge Rev,客户端教程,/clients/clash-verge-rev/,P0
+E-客户端,Mihomo,内核与客户端,/clients/mihomo/,P0
+E-客户端,Shadowrocket,iOS 客户端,/clients/shadowrocket/,P0
+E-客户端,小火箭,iOS 客户端,/clients/shadowrocket/,P0
+E-客户端,v2rayN,Windows 客户端,/clients/v2rayn/,P0
+E-客户端,FlClash,跨平台客户端,/clients/flclash/,P0
+E-客户端,sing-box,新一代内核,/clients/sing-box/,P0
+E-客户端,Clash 订阅,订阅导入,/articles/clash-verge-rev-subscription-import/,P1
+E-客户端,Clash Verge 订阅,订阅导入,/articles/clash-verge-rev-subscription-import/,P1
+E-客户端,Shadowrocket 订阅,iOS 订阅,/articles/shadowrocket-ios-guide/,P1
+E-客户端,机场订阅导入,通用订阅,/articles/airport-subscription-management/,P1
+E-客户端,节点更新失败,故障排查,/troubleshooting/#subscription-failed,P1
+F-网络技术,SSR,协议百科,/knowledge/protocol/,P1
+F-网络技术,Shadowsocks,协议百科,/knowledge/protocol/,P1
+F-网络技术,V2Ray,协议百科,/knowledge/protocol/,P1
+F-网络技术,VMess,协议百科,/knowledge/protocol/,P1
+F-网络技术,VLESS,协议百科,/knowledge/protocol/,P1
+F-网络技术,Trojan,协议百科,/knowledge/protocol/,P1
+F-网络技术,REALITY,协议百科,/knowledge/protocol/,P1
+F-网络技术,Hysteria2,协议百科,/knowledge/protocol/,P1
+F-网络技术,IEPL,线路百科,/knowledge/network/,P1
+F-网络技术,IPLC,线路百科,/knowledge/network/,P1
+F-网络技术,CN2 GIA,线路百科,/knowledge/network/,P1
+F-网络技术,BGP,线路百科,/knowledge/network/,P1
+F-网络技术,网络延迟,线路质量,/articles/how-to-judge-line-quality/,P1
+F-网络技术,丢包率,线路质量,/articles/how-to-judge-line-quality/,P1
+F-网络技术,流量倍率,计费机制,/articles/traffic-multiplier-explained/,P1
+F-网络技术,订阅转换,订阅机制,/knowledge/subscribe/,P1
+F-网络技术,DNS,网络配置,/articles/dns-issues-and-proxy-config/,P1
+F-网络技术,TUN 模式,网络配置,/knowledge/subscribe/,P1
+F-网络技术,系统代理,网络配置,/knowledge/subscribe/,P1
+F-网络技术,分流规则,网络配置,/knowledge/subscribe/,P1
+G-使用场景,日常网络使用,场景指南,/knowledge/scenarios/,P1
+G-使用场景,跨境办公,场景指南,/knowledge/scenarios/,P1
+G-使用场景,远程办公,场景指南,/knowledge/scenarios/,P1
+G-使用场景,AI 工具使用,AI 场景,/knowledge/scenarios/,P0
+G-使用场景,ChatGPT 网络配置,AI 场景,/knowledge/scenarios/,P0
+G-使用场景,Gemini 网络配置,AI 场景,/knowledge/scenarios/,P0
+G-使用场景,流媒体使用,流媒体场景,/knowledge/scenarios/,P1
+G-使用场景,多设备网络连接,多设备场景,/knowledge/scenarios/,P1
+G-使用场景,Windows 网络配置,平台教程,/articles/windows-proxy-client-guide/,P1
+G-使用场景,iPhone 订阅配置,平台教程,/articles/shadowrocket-ios-guide/,P1
+G-使用场景,macOS 网络代理,平台教程,/articles/macos-proxy-client-guide/,P1

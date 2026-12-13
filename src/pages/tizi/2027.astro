@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { FEATURED_BRAND } from '../../data/brands/index';
+---
+
+<BaseLayout
+  title="2027 梯子推荐：长期稳定选型、备用策略与协议前瞻 | 梯子优选"
+  description="面向 2027 年的梯子推荐与长期使用规划：如何构建主力机场+备用流量包组合、保持 Mihomo/sing-box 内核更新与控制年付风险。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '梯子推荐', href: '/tizi/' }, { label: '2027 梯子推荐' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>2027 梯子推荐：长期主义的稳定配置指南</h1>
+          <p>面向 2027 年的跨境办公、AI 工具（ChatGPT / Gemini）及学术研究需求，单纯追求“便宜”已无法满足连续性要求。建立可持续、可随时切换的代理配置体系才是关键。</p>
+
+          <h2>一、2027 年长期选型的三大原则</h2>
+          <ul>
+            <li><strong>不依赖单一闭源软件：</strong>坚持选择支持标准订阅链接的机场服务，随时可在 Clash Verge Rev、Shadowrocket、FlClash 与 sing-box 之间迁移。</li>
+            <li><strong>主力 + 备用双轨制：</strong>主用一家入口稳定、客服响应及时的服务（如先通过月付验证的{FEATURED_BRAND.name}），并可搭配不限时一次性流量包应对极端维护期。</li>
+            <li><strong>关注真实有效流量：</strong>按常用地区节点倍率折算实际可用流量，避免被虚标大流量误导。</li>
+          </ul>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin:1.25rem 0;">
+            <a href="/articles/pillar-01-buying-decision-guide/" class="btn btn-primary">阅读梯子选购决策完整指南</a>
+            <a href="/airports/" class="btn btn-secondary">查看 12 家品牌数据库</a>
+          </div>
+        </div>
+
+        <aside style="display:grid;gap:1rem;">
+          <div class="card">
+            <h3 style="font-size:1.05rem;">延伸阅读</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/tizi/2026/">2026 梯子推荐</a></li>
+              <li><a href="/tizi/stable/">稳定梯子推荐</a></li>
+              <li><a href="/plans/">套餐价格中心</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

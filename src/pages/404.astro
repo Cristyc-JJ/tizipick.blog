@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到（404） | 梯子优选"
+  description="您访问的页面不存在或已迁移，请返回梯子优选首页或通过品牌数据库与站内搜索查找内容。"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="text-align:center;padding:3rem 0;">
+      <div class="tag tag-blue" style="margin-bottom:1rem;">404 Not Found</div>
+      <h1 style="font-size:2rem;">抱歉，您访问的页面不存在</h1>
+      <p style="color:var(--text-muted);max-width:52ch;margin:0 auto 1.75rem;">
+        可能是链接地址有误或页面结构已调整。您可以返回首页、进入 12 家机场品牌库，或使用站内搜索定位目标指南。
+      </p>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:0.75rem;">
+        <a href="/" class="btn btn-primary">返回梯子优选首页</a>
+        <a href="/airports/" class="btn btn-secondary">查看 12 家品牌数据库</a>
+        <a href="/search/" class="btn btn-secondary">站内全文搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

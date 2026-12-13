@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { BRANDS } from '../data/brands/index';
+import { CLIENTS } from '../data/clients';
+---
+
+<BaseLayout
+  title="梯子客户端适配指南：Windows、macOS、iOS 与 Android | 梯子优选"
+  description="梯子优选设备适配中心：汇总 Windows、macOS、iOS 与 Android 主流客户端（Clash Verge Rev、Shadowrocket、v2rayN、sing-box）兼容矩阵。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '设备适配' }]} />
+      <h1>梯子客户端适配指南：Windows、macOS、iOS 与 Android</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        购买机场服务前，需确认你的设备已安装兼容对应协议（如 VLESS/Trojan/Hysteria2）的客户端。以下列出 6 大主流客户端与 12 家品牌的适配状态。
+      </p>
+
+      <div class="grid-3" style="margin-bottom:2.25rem;">
+        {CLIENTS.map((c) => (
+          <a href={`/clients/${c.slug}/`} class="card" style="display:block;">
+            <span class="tag tag-blue">{c.platforms}</span>
+            <h2 style="margin-top:0.6rem;font-size:1.12rem;">{c.name}</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">{c.summary}</p>
+          </a>
+        ))}
+      </div>
+
+      <h2>12 家品牌设备支持与并发限制一览</h2>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>Windows / macOS</th>
+              <th>iOS / Android</th>
+              <th>并发设备限制</th>
+              <th>状态说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td><strong><a href={`/airports/${b.slug}/`}>{b.name}</a></strong></td>
+                <td>{b.windowsSupport}</td>
+                <td>{b.iosSupport}</td>
+                <td>{b.deviceLimit}</td>
+                <td><span class="tag tag-blue">订阅格式兼容</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

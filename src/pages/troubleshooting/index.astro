@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const issues = [
+  {
+    id: 'timeout',
+    title: '1. 节点连接超时（Timeout）',
+    causes: '本地系统时间误差超过 90 秒、套餐过期/流量用尽、旧节点 IP 已变更未更新订阅。',
+    fix: '开启系统自动对时；进入客户端点击「更新订阅」；切换其他地区节点测试连通性。',
+  },
+  {
+    id: 'subscription-failed',
+    title: '2. 订阅更新失败',
+    causes: '本地残留错误系统代理端口导致无法拉取订阅、订阅链接已重置、或本地网络拦截订阅域名。',
+    fix: '先关闭客户端「系统代理」后直连更新订阅，或登录机场官网控制台复制最新订阅地址重新导入。',
+  },
+  {
+    id: 'clash-start',
+    title: '3. Clash Verge Rev 无法启动或内核报错',
+    causes: '本地 7897/9090 端口被其他代理软件占用、配置文件语法异常或杀毒软件拦截内核文件。',
+    fix: '关闭其他 VPN/加速器；在设置中更换混合端口；将内核目录加入安全软件白名单后以管理员重启。',
+  },
+  {
+    id: 'dns-error',
+    title: '4. DNS 异常（连上但网页打不开）',
+    causes: '退出代理后浏览器仍缓存 Fake-IP（198.18.x.x），或浏览器开启了内置 DoH 安全 DNS 冲突。',
+    fix: '重启浏览器或执行系统 DNS 缓存刷新（Windows: ipconfig /flushdns）；关闭浏览器自带安全 DNS 交由客户端接管。',
+  },
+  {
+    id: 'no-web',
+    title: '5. 网络连接成功但部分软件/命令行无法访问',
+    causes: '仅开启了「系统代理」，终端（Git/npm/curl）或部分桌面应用不读取系统代理设置。',
+    fix: '在客户端中启用「TUN 模式」或为终端手动配置 `https_proxy` 环境变量。',
+  },
+  {
+    id: 'config-error',
+    title: '6. 客户端配置错误或规则失效',
+    causes: '全局模式误选为「直连（Direct）」或浏览器装有 SwitchyOmega 等插件抢占控制权。',
+    fix: '确认客户端处于「规则（Rule）」模式，并将浏览器代理扩展切换为「系统代理」。',
+  },
+  {
+    id: 'traffic-drain',
+    title: '7. 流量异常消耗过快',
+    causes: '误选高倍率节点（如 2.0x/3.0x）、开启全局代理导致国内高清视频/网盘同步走代理、或订阅链接泄露。',
+    fix: '切换回 1.0x 倍率节点与规则分流模式；如怀疑泄露立即去官网控制台重置订阅链接。',
+  },
+  {
+    id: 'node-switch',
+    title: '8. 节点切换后依然卡顿或地区未生效',
+    causes: '浏览器保持了旧节点的长连接（Keep-Alive）或站点缓存了之前的 IP 会话。',
+    fix: '切换节点后在客户端点击「关闭全部连接（Close All Connections）」并刷新目标网页。',
+  },
+];
+---
+
+<BaseLayout
+  title="故障排查中心：节点超时、订阅失败、Clash 启动与 DNS 异常解决 | 梯子优选"
+  description="系统梳理 8 大常见梯子与代理客户端故障：节点连接超时、订阅更新失败、Clash 无法启动、DNS 异常、连上打不开网页与流量异常消耗。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '故障排查' }]} />
+      <h1>常见代理与网络故障排查中心</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        遇到节点连不上、订阅报错或网速突然变慢时，请对照以下 8 类高频故障逐项自查。
+      </p>
+
+      <div class="grid-2" style="margin-bottom:2rem;">
+        {issues.map((item) => (
+          <article id={item.id} class="card">
+            <h2 style="font-size:1.12rem;margin-top:0;">{item.title}</h2>
+            <p style="font-size:0.9rem;margin-bottom:0.5rem;"><strong>常见原因：</strong>{item.causes}</p>
+            <p style="font-size:0.9rem;margin:0;color:var(--brand-navy);"><strong>排查建议：</strong>{item.fix}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="card" style="background:var(--bg-subtle);">
+        <h3 style="margin-top:0;">深入排障教程文章</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="/articles/lt-40-expired-sub-link-vs-expired-plan/" class="btn btn-primary btn-sm">订阅失效 vs 套餐到期区分</a>
+          <a href="/articles/lt-39-evaluating-node-count-changes/" class="btn btn-secondary btn-sm">订阅更新节点变化排查</a>
+          <a href="/articles/lt-16-subscription-vs-account-expiry/" class="btn btn-secondary btn-sm">账号与订阅状态区分</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

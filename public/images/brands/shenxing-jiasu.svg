@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="神行加速 官方品牌标识">
+  <defs>
+    <linearGradient id="bg-shenxing-jiasu" x1="6" y1="6" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bg-shenxing-jiasu)"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="1.5"/>
+  <path d="M30 62L62 26L90 38L64 50L78 66L30 62Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" fill="#38BDF8" fill-opacity="0.3"/><path d="M36 72H84" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <text x="60" y="101" text-anchor="middle" fill="#FFFFFF" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">神行加速</text>
+</svg>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="网络线路技术百科：IEPL、IPLC、CN2 GIA、BGP 与延迟丢包解析 | 梯子优选"
+  description="详细解释机场线路中常见的 IEPL、IPLC 专线、CN2 GIA 优化线路、BGP 多线入口以及网络延迟与丢包率的真实含义。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '网络知识', href: '/knowledge/' }, { label: '网络线路技术' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>网络线路技术百科：IEPL、IPLC、CN2 GIA 与 BGP</h1>
+          <p>同样的代理协议，部署在不同底层物理线路上，晚高峰体验会有天壤之别。以下是常见跨境线路名词的技术含义：</p>
+          <ul>
+            <li><strong>IEPL / IPLC 专线：</strong>国际以太网/私用出租专线，点对点跨越边界，不经过拥堵的公网国际出口，晚高峰丢包率低，成本较高。</li>
+            <li><strong>CN2 GIA：</strong>中国电信下一代承载网高端精品路由，去程与回程均走高优先级骨干节点，对电信用户尤为友好。</li>
+            <li><strong>BGP 多线中转：</strong>国内入口机房同时接入电信、联通、移动等多家运营商 BGP 路由，解决跨网互联绕行问题。</li>
+            <li><strong>网络延迟与丢包率：</strong>延迟决定首包响应速度，而丢包率直接决定网页是否打不开、视频是否缓冲卡顿。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+            <a href="/articles/pillar-05-reading-line-and-node-info/" class="btn btn-primary btn-sm">线路资料阅读与节点识别指南</a>
+            <a href="/articles/lt-27-understanding-iplc-iepl-labels/" class="btn btn-secondary btn-sm">IPLC 与 IEPL 专线标签解读</a>
+            <a href="/articles/lt-28-identifying-bgp-plus-dedicated/" class="btn btn-secondary btn-sm">BGP 中转与专线组合识别</a>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <h3 style="font-size:1.05rem;">相关专题</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/tizi/stable/">稳定梯子推荐</a></li>
+              <li><a href="/airports/">12 家品牌数据库</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

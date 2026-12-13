@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS } from '../../data/brands/index';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '机场品牌数据库：12 家机场品牌档案与官网入口',
+  url: 'https://tizipick.blog/airports/',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: BRANDS.length,
+    itemListElement: BRANDS.map((b) => ({
+      '@type': 'ListItem',
+      position: b.order,
+      name: b.name,
+      url: `https://tizipick.blog/airports/${b.slug}/`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="梯子品牌档案：服务商、套餐价格与线路信息查询 | 梯子优选"
+  description="梯子优选品牌档案中心收录边缘节点等 12 家机场服务商，提供官网注册入口、套餐价格、线路架构与设备兼容信息查询。"
+  jsonLd={itemListSchema}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '品牌档案' }]} />
+      <h1 style="font-size:clamp(1.5rem,3vw,2.2rem);">梯子品牌档案：服务商、套餐价格与线路信息查询</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:1.5rem;">
+        本数据库按照统一数据结构收录 12 家机场品牌资料，所有官网入口均于 2026-12-12 完成实测核验（HTTP 200）。公开页面仅展示已核实信息，不生成虚假排名或编造未公开套餐报价。
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2rem;">
+        <a href="/airports/bianyuan-jiedian/" class="btn btn-primary btn-sm">查看重点品牌：边缘节点</a>
+        <a href="/airports/recommend/" class="btn btn-secondary btn-sm">机场推荐专题</a>
+        <a href="/plans/" class="btn btn-secondary btn-sm">套餐价格中心</a>
+        <a href="/compare/" class="btn btn-secondary btn-sm">品牌横向对比</a>
+      </div>
+
+      <div class="grid-cards">
+        {BRANDS.map((brand) => (
+          <BrandCard brand={brand} showFullDetails={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

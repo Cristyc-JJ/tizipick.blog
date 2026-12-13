@@ -1,0 +1,59 @@
+keyword,intent,page_type,target_url,tier,overlap_with_old_sites,differentiation_angle,internal_link_target,cannibalization_risk
+梯子优选,品牌导航,首页,/,核心词,无(原创品牌),品牌资料中心与套餐数据库,/airports/,低
+2026–2027 梯子推荐,综合选购,首页,/,核心词,中,从品牌资料真实性与同口径账本切入,/buying-route/,低
+2026–2027 梯子选购决策完整指南,决策方法,支柱文章,/articles/pillar-01-buying-decision-guide/,支柱词,低,五步购买决策流与月付试错模型,/buying-route/,低
+12 家梯子品牌资料与核验索引,品牌检索,支柱文章,/articles/pillar-02-12-brands-verification-index/,支柱词,低,官网入口HTTP实测与三层资料来源标注,/airports/,低
+梯子套餐价格、流量和真实成本计算指南,成本核算,支柱文章,/articles/pillar-03-plan-cost-and-traffic-math/,支柱词,低,同口径五周期账本与倍率折算公式,/plans/,低
+付款周期、续费、有效期与退款规则指南,规则核对,支柱文章,/articles/pillar-04-billing-cycle-and-refund-rules/,支柱词,低,合同周期、重置日与虚拟商品退款边界,/plans/,低
+梯子线路资料阅读与节点信息识别指南,线路识别,支柱文章,/articles/pillar-05-reading-line-and-node-info/,支柱词,低,IPLC/IEPL/BGP标签与地区代码解读,/lines/,低
+品牌官网、注册入口与订阅入口识别指南,入口防坑,支柱文章,/articles/pillar-06-official-vs-subscription-urls/,支柱词,低,线路检测网关与客户端订阅URL严格区分,/subscriptions/,低
+Windows/macOS/iOS/Android 订阅兼容矩阵,设备适配,支柱文章,/articles/pillar-07-device-subscription-matrix/,支柱词,低,官方明确支持与订阅格式兼容三级区分,/devices/,低
+梯子品牌资料变化与更新记录阅读指南,变更追踪,支柱文章,/articles/pillar-08-reading-brand-changelog/,支柱词,低,价格波动、域名迁移与Logo核验追踪,/updates/,低
+梯子套餐标注流量与实际可用流量如何对应,流量计算,长尾-成本1,/articles/lt-01-nominal-vs-effective-traffic/,长尾词,低,标称流量÷倍率=实际可用流量模型,/plans/,低
+机场套餐月流量什么时候重置,重置规则,长尾-成本2,/articles/lt-02-monthly-traffic-reset-timing/,长尾词,低,自然月1号 vs 账单日每30天重置对比,/plans/,低
+机场流量倍率如何影响实际扣除量,倍率机制,长尾-成本3,/articles/lt-03-multiplier-deduction-impact/,长尾词,低,0.5x/1.0x/2.0x真实扣费实例,/airports/bianyuan-jiedian/,低
+年付套餐折算月成本的正确算法,成本算法,长尾-成本4,/articles/lt-04-annual-to-monthly-cost-math/,长尾词,低,折算单价与资金锁定风险联合评估,/plans/,低
+一次性流量包和周期流量包有什么区别,套餐对比,长尾-成本5,/articles/lt-05-onetime-vs-recurring-traffic/,长尾词,低,不限时清零机制与低频备用成本核算,/plans/,低
+同价不同流量的套餐应该怎么比较,横向对比,长尾-成本6,/articles/lt-06-same-price-different-traffic/,长尾词,低,结合倍率与设备并发的综合价值对比,/compare/,低
+多档流量套餐如何根据月均用量选择,用量估算,长尾-成本7,/articles/lt-07-choosing-tier-by-monthly-usage/,长尾词,低,轻度/办公/流媒体三类月耗量模型,/buying-route/,低
+套餐流量用完后的规则如何核对,超额规则,长尾-成本8,/articles/lt-08-after-traffic-exhausted-rules/,长尾词,低,断网、限速与控制台手动重置机制,/subscriptions/,低
+月付、季付、半年付和年付如何比较,周期选择,长尾-周期1,/articles/lt-09-comparing-billing-cycles/,长尾词,低,四周期资金占用与灵活度对照,/plans/,低
+年付套餐是否自动续费怎么确认,续费核对,长尾-周期2,/articles/lt-10-checking-annual-auto-renewal/,长尾词,低,控制台账单与支付渠道代扣核查,/buying-route/,低
+套餐有效期与流量重置日期有什么区别,规则区分,长尾-周期3,/articles/lt-11-validity-vs-reset-date/,长尾词,低,365天有效期与30天重置日解耦说明,/plans/,低
+退款期限与免费试用有什么区别,售后边界,长尾-周期4,/articles/lt-12-refund-window-vs-free-trial/,长尾词,低,虚拟订阅交付后的退款限制识别,/airports/,低
+购买前如何核对同时在线设备限制,设备限制,长尾-周期5,/articles/lt-13-checking-concurrent-device-limit/,长尾词,低,不限设备与限制IP数风控机制,/devices/,低
+多设备安装与多设备同时在线有什么区别,并发概念,长尾-周期6,/articles/lt-14-installed-vs-concurrent-devices/,长尾词,低,安装数量与并发连接数差异,/devices/,低
+套餐升级是否影响原有剩余流量,升级规则,长尾-周期7,/articles/lt-15-plan-upgrade-remaining-traffic/,长尾词,低,覆盖重置与按天折算两种常见逻辑,/plans/,低
+订阅到期和账号到期如何区分,状态诊断,长尾-周期8,/articles/lt-16-subscription-vs-account-expiry/,长尾词,低,账号登录有效但订阅过期断连排查,/diagnostics/,低
+梯子品牌官网和注册入口如何核对,入口核验,长尾-真实1,/articles/lt-17-verifying-official-site-and-signup/,长尾词,低,线路检测网关与仿冒钓鱼域名识别,/airports/,低
+注册链接跳转域名变化如何确认,域名跳转,长尾-真实2,/articles/lt-18-confirming-redirect-domain-changes/,长尾词,低,防屏蔽动态跳转域名与参数保留核对,/updates/,低
+品牌 Logo 与官网名称不一致怎么核验,品牌核对,长尾-真实3,/articles/lt-19-logo-and-brand-name-mismatch/,长尾词,低,网关标题与正式品牌标识交叉验证,/airports/,低
+品牌资料页面应该记录哪些更新时间,时效评估,长尾-真实4,/articles/lt-20-what-timestamps-archives-need/,长尾词,低,入口核验日期与价格变更日期区分,/updates/,低
+套餐价格出现多个版本时怎么判断,价格核对,长尾-真实5,/articles/lt-21-resolving-multiple-price-versions/,长尾词,低,历史参考价与控制台实时结算价优先级,/plans/,低
+优惠码有效期和适用套餐如何核对,优惠核对,长尾-真实6,/articles/lt-22-verifying-coupon-scope-and-expiry/,长尾词,低,结算页实测折扣与周期限制,/plans/,低
+官方客服入口和工单渠道如何识别,售后识别,长尾-真实7,/articles/lt-23-identifying-official-support-channels/,长尾词,低,站内工单系统与非官方群聊防骗,/airports/,低
+品牌套餐变更记录应该怎么看,变更追踪,长尾-真实8,/articles/lt-24-reading-plan-changelog-records/,长尾词,低,流量缩水、倍率上调与域名迁移信号,/updates/,低
+节点地区数量和实际可用节点数有什么区别,节点识别,长尾-线路1,/articles/lt-25-region-count-vs-usable-nodes/,长尾词,低,地区总数与单区域有效落地数差异,/lines/,低
+节点名称中的地区代码怎么看,命名解读,长尾-线路2,/articles/lt-26-reading-node-region-codes/,长尾词,低,HK/JP/SG/TW/US与倍率后缀解读,/lines/,低
+IPLC 与 IEPL 线路标签如何理解,专线标签,长尾-线路3,/articles/lt-27-understanding-iplc-iepl-labels/,长尾词,低,物理专线与以太网专线技术特征,/lines/,低
+BGP 中转与专线组合应该如何识别,架构识别,长尾-线路4,/articles/lt-28-identifying-bgp-plus-dedicated/,长尾词,低,入口BGP聚合与跨境专线组合价值,/lines/,低
+线路类型是否能够直接代表网络速度,认知纠偏,长尾-线路5,/articles/lt-29-does-line-type-equal-speed/,长尾词,低,超售率、本地宽带与晚高峰影响,/lines/,低
+节点地区覆盖范围与实际节点列表如何对照,列表核对,长尾-线路6,/articles/lt-30-coverage-claims-vs-node-list/,长尾词,低,导入订阅后核对真实可用地区,/lines/,低
+代理协议与客户端支持范围如何核对,协议兼容,长尾-线路7,/articles/lt-31-matching-protocols-to-clients/,长尾词,低,VLESS/Hysteria2对Mihomo/sing-box要求,/devices/,低
+节点倍率和套餐流量扣除有什么关系,倍率关联,长尾-线路8,/articles/lt-32-node-multiplier-and-traffic-drain/,长尾词,低,自动测速组避开高倍率节点技巧,/lines/,低
+订阅链接和注册链接有什么区别,概念区分,长尾-订阅1,/articles/lt-33-subscription-vs-signup-links/,长尾词,低,注册URL报错原因与正确订阅获取路径,/subscriptions/,低
+同一订阅在不同客户端中显示不同的原因,兼容差异,长尾-订阅2,/articles/lt-34-same-sub-different-client-views/,长尾词,低,UA识别与协议过滤导致的节点数量差异,/devices/,低
+Windows 客户端订阅格式兼容清单,Win兼容,长尾-订阅3,/articles/lt-35-windows-client-sub-formats/,长尾词,低,Clash Verge Rev/v2rayN/FlClash格式对照,/devices/,低
+macOS 客户端订阅格式兼容清单,Mac兼容,长尾-订阅4,/articles/lt-36-macos-client-sub-formats/,长尾词,低,Apple Silicon芯片客户端兼容清单,/devices/,低
+iPhone 订阅格式核对清单,iOS兼容,长尾-订阅5,/articles/lt-37-iphone-subscription-checklist/,长尾词,低,Shadowrocket与sing-box导入核对,/devices/,低
+Android 客户端订阅格式核对清单,安卓兼容,长尾-订阅6,/articles/lt-38-android-client-sub-checklist/,长尾词,低,FlClash与分应用代理配置要点,/devices/,低
+订阅更新后节点数量变化如何判断,运维排查,长尾-订阅7,/articles/lt-39-evaluating-node-count-changes/,长尾词,低,正常线路维护与异常清空区分,/diagnostics/,低
+订阅链接失效与套餐到期如何区分,故障诊断,长尾-订阅8,/articles/lt-40-expired-sub-link-vs-expired-plan/,长尾词,低,HTTP 403/404报错与令牌重置识别,/diagnostics/,低
+首次购买梯子为什么应该先核对月付方案,新手决策,长尾-决策1,/articles/lt-41-why-verify-monthly-first/,长尾词,低,本地宽带兼容与晚高峰试错逻辑,/buying-route/,低
+低频使用如何比较一次性流量包和月付套餐,低频选型,长尾-决策2,/articles/lt-42-low-usage-onetime-vs-monthly/,长尾词,低,年消耗<150GB时的成本临界点计算,/plans/,低
+多设备家庭如何估算每月流量预算,家庭预算,长尾-决策3,/articles/lt-43-multi-device-traffic-budgeting/,长尾词,低,电脑/手机/流媒体叠加估算表,/buying-route/,低
+跨境办公选购套餐前需要核对哪些参数,办公选型,长尾-决策4,/articles/lt-44-cross-border-work-checklist/,长尾词,低,TUN模式、稳定入口与备用包配置,/buying-route/,低
+AI 工具访问支持声明应该如何验证,AI验证,长尾-决策5,/articles/lt-45-verifying-ai-tool-support-claims/,长尾词,低,避开香港IP与落地纯净度测试,/lines/,低
+流媒体兼容声明中的地区和节点限制怎么看,流媒体核对,长尾-决策6,/articles/lt-46-reading-streaming-unlock-claims/,长尾词,低,分流规则与特定解锁节点分组识别,/lines/,低
+两个价格相同但流量不同的套餐怎么比较,比价决策,长尾-决策7,/articles/lt-47-comparing-same-price-diff-traffic/,长尾词,低,倍率、线路与设备并发三维权重,/compare/,低
+购买后的第一周需要核对哪些事项,首周验收,长尾-决策8,/articles/lt-48-first-week-post-purchase-audit/,长尾词,低,晚高峰测速、自动更新与流量扣费核验,/diagnostics/,低

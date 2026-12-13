@@ -1,0 +1,219 @@
+---
+import { MAIN_NAV, FOOTER_COLUMNS, FOOTER_LEGAL_LINKS } from '../data/navigation';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://tizipick.blog';
+const currentPath = Astro.url.pathname;
+const canonicalUrl = canonical ?? new URL(currentPath, siteUrl).toString();
+const ogImage = `${siteUrl}/images/logo-square.svg`;
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '梯子优选',
+    url: siteUrl,
+    logo: `${siteUrl}/images/logo-square.svg`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '梯子优选',
+    url: siteUrl,
+    inLanguage: 'zh-CN',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonicalUrl,
+    inLanguage: 'zh-CN',
+  },
+];
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="梯子优选 RSS 订阅" href="/rss.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="梯子优选" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-logo-link" aria-label="梯子优选首页">
+          <img src="/images/logo-horizontal.svg" alt="梯子优选" width="200" height="43" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          {MAIN_NAV.map((item) => {
+            const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+            return (
+              <div class="nav-item">
+                <a href={item.href} class:list={['nav-link', { active: isActive }]}>
+                  {item.label}
+                </a>
+                {item.children && (
+                  <div class="nav-dropdown">
+                    {item.children.map((sub) => (
+                      <a href={sub.href}>
+                        {sub.label}
+                        {sub.desc && <span>{sub.desc}</span>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+
+        <div class="header-actions">
+          <a href="/search/" class="icon-btn" aria-label="站内搜索">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <span>搜索</span>
+          </a>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            菜单
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="mobile-drawer" aria-label="移动端导航">
+        <ul class="mobile-nav-list">
+          {MAIN_NAV.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+              {item.children && (
+                <div class="mobile-sublinks">
+                  {item.children.map((sub) => (
+                    <a href={sub.href}>{sub.label}</a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.9rem;">
+              <img src="/images/logo-square.svg" alt="梯子优选标志" width="42" height="42" style="border-radius:10px;" />
+              <strong style="color:#ffffff;font-size:1.15rem;">{FOOTER_COLUMNS.brand.name}</strong>
+            </div>
+            <p style="font-size:0.9rem;color:#94a3b8;max-width:44ch;">
+              {FOOTER_COLUMNS.brand.description}
+            </p>
+          </div>
+
+          <div>
+            <h3>核心导航</h3>
+            <ul class="footer-links">
+              {FOOTER_COLUMNS.coreNav.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3>知识与服务</h3>
+            <ul class="footer-links">
+              {FOOTER_COLUMNS.knowledgeNav.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026–2027 梯子优选（tizipick.blog）· 中文网络技术与品牌资料门户</div>
+          <nav class="footer-legal-nav" aria-label="网站声明与站点信息">
+            {FOOTER_LEGAL_LINKS.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-nav-drawer');
+        if (btn && drawer) {
+          btn.addEventListener('click', function () {
+            const isOpen = drawer.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

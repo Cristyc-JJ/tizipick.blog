@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BRANDS } from '../../data/brands/index';
+---
+
+<BaseLayout
+  title="机场品牌评测汇总：12 家品牌档案与核验说明 | 梯子优选"
+  description="汇总边缘节点等 12 家机场品牌的独立评测档案、官网入口核验状态、客户端适配与购买前核对事项。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '品牌评测' }]} />
+      <h1>12 家机场品牌独立评测汇总</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        每家收录品牌均拥有独立的评测与资料档案页。我们坚持“不虚构测速、不编造评分”原则，重点展示已核验的官网入口、多端客户端兼容性与选购注意事项。
+      </p>
+
+      <div class="grid-2">
+        {BRANDS.map((b) => (
+          <article class:list={['card', { 'card-featured': b.isFeatured }]}>
+            <div style="display:flex;align-items:center;gap:0.9rem;margin-bottom:0.85rem;">
+              <div class="brand-logo-box">
+                <img src={b.logo} alt={`${b.name} 品牌标识`} width="56" height="56" loading="lazy" />
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:1.15rem;">
+                  <a href={`/airports/${b.slug}/`}>{String(b.order).padStart(2, '0')}. {b.name}</a>
+                </h2>
+                <div style="font-size:0.84rem;color:var(--text-muted);">{b.positioning}</div>
+              </div>
+            </div>
+            <p style="font-size:0.92rem;">{b.cardSummary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.85rem;">
+              <a href={`/airports/${b.slug}/`} class="btn btn-secondary btn-sm">查看深度档案</a>
+              <a href={b.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
+                访问官网入口
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

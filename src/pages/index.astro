@@ -1,0 +1,453 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandCard from '../components/BrandCard.astro';
+import { BRANDS, FEATURED_BRAND } from '../data/brands/index';
+import { ARTICLES } from '../data/articles/index';
+import { CLIENTS } from '../data/clients';
+import { BILLING_CYCLE_ORDER } from '../data/brand-config';
+
+const homeFaqs = [
+  {
+    question: '梯子优选收录的 12 家品牌资料是如何核验的？',
+    answer:
+      '本站对 12 家品牌的官网注册入口均进行了 HTTP 可达性实测（最近核验日期：2026-12-12），并交叉比对公开套餐、线路架构与客户端兼容格式，不在首页或档案页虚构未测速的延迟得分。',
+  },
+  {
+    question: '初次购买梯子为什么建议先从月付档位开始？',
+    answer:
+      '不同地区与宽带运营商（电信/联通/移动）在晚高峰的实际连通率存在差异。先选月付可将试错成本控制在单月以内，实测满意后再评估季付、半年付或年付。',
+  },
+  {
+    question: '边缘节点在套餐与设备限制上有哪些特点？',
+    answer:
+      '公开资料显示边缘节点采用全线 IPLC 专线，全节点 1.0x 流量倍率且不限同时在线设备数，同时提供 ¥22/月标准月付、¥98/年限时年付以及 ¥100 永久不限时 100G 一次性包。',
+  },
+  {
+    question: '官网注册入口链接可以直接导入 Clash 或小火箭吗？',
+    answer:
+      '不能。官网注册入口用于打开浏览器线路检测页和账号控制台；客户端订阅链接需要在注册并开通套餐后，从控制台内部复制并导入 Clash Verge Rev 或 Shadowrocket。',
+  },
+];
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '梯子优选 12 家机场品牌数据库',
+    numberOfItems: BRANDS.length,
+    itemListElement: BRANDS.map((b) => ({
+      '@type': 'ListItem',
+      position: b.order,
+      name: b.name,
+      url: `https://tizipick.blog/airports/${b.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+
+const featuredArticles = ARTICLES.slice(0, 6);
+---
+
+<BaseLayout
+  title="梯子推荐｜2026–2027 梯子推荐指南、品牌档案与套餐价格对比 - 梯子优选"
+  description="梯子优选专注 2026–2027 梯子推荐，系统整理边缘节点等 12 家机场品牌档案、套餐价格、IPLC/IEPL/BGP 线路技术与客户端适配指南，帮助用户找到适合自己的网络服务。"
+  jsonLd={homeJsonLd}
+>
+  <!-- 第一屏：梯子优选品牌主视觉（紧凑浅色专业门户） -->
+  <section style="background:linear-gradient(180deg,#f0f9ff 0%,#ffffff 100%);border-bottom:1px solid var(--border-light);padding:2.25rem 0 2.5rem;">
+    <div class="container">
+      <div style="display:grid;gap:1.5rem;align-items:center;" class="hero-compact-grid">
+        <div>
+          <span class="tag tag-blue" style="margin-bottom:0.75rem;">2026–2027 梯子推荐 · 品牌档案与套餐数据库</span>
+          <h1 style="font-size:clamp(1.65rem,3.4vw,2.45rem);margin-bottom:0.85rem;color:var(--text-primary);">
+            2026–2027 梯子推荐指南：品牌档案、套餐价格与线路选择
+          </h1>
+          <p style="font-size:1.02rem;color:var(--text-body);max-width:68ch;margin-bottom:1.35rem;">
+            从梯子推荐、机场品牌、套餐价格到线路技术与客户端适配，帮助用户了解不同网络服务的特点，找到适合自己的选择。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="/buying-route/" class="btn btn-primary">进入选购路线</a>
+            <a href="/airports/" class="btn btn-secondary">查看 {BRANDS.length} 家品牌档案</a>
+            <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary">边缘节点重点档案</a>
+          </div>
+        </div>
+
+        <div class="card" style="background:#ffffff;border-color:#bae6fd;">
+          <div style="font-weight:700;font-size:0.95rem;color:var(--brand-navy);margin-bottom:0.65rem;">
+            全站真实资料索引（最近核验：{FEATURED_BRAND.lastVerifiedAt}）
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.65rem;font-size:0.86rem;">
+            <a href="/airports/" style="padding:0.6rem;background:var(--bg-page);border-radius:8px;color:var(--text-primary);">
+              <strong style="color:var(--brand-blue);font-size:1.1rem;display:block;">{BRANDS.length} 家</strong>
+              完整品牌档案与 Logo
+            </a>
+            <a href="/plans/" style="padding:0.6rem;background:var(--bg-page);border-radius:8px;color:var(--text-primary);">
+              <strong style="color:var(--brand-blue);font-size:1.1rem;display:block;">5 周期</strong>
+              月/季/半年/年/一次性账本
+            </a>
+            <a href="/articles/" style="padding:0.6rem;background:var(--bg-page);border-radius:8px;color:var(--text-primary);">
+              <strong style="color:var(--brand-blue);font-size:1.1rem;display:block;">{ARTICLES.length} 篇</strong>
+              原创指南与长尾实操
+            </a>
+            <a href="/devices/" style="padding:0.6rem;background:var(--bg-page);border-radius:8px;color:var(--text-primary);">
+              <strong style="color:var(--brand-blue);font-size:1.1rem;display:block;">{CLIENTS.length} 款</strong>
+              主流客户端兼容矩阵
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二屏：边缘节点重点品牌展示 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">重点商业展示品牌</span>
+          <h2 class="section-title">边缘节点（edgenova）品牌专题</h2>
+          <p class="section-desc">
+            边缘节点是梯子优选唯一重点商业展示品牌，其余 11 家品牌均按统一标准客观收录，不设置次推或虚假排名标签。
+          </p>
+        </div>
+        <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary btn-sm">查看完整品牌资料 →</a>
+      </div>
+
+      <div class="card card-featured" style="padding:1.5rem;">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+              <div class="brand-logo-box brand-logo-box-lg">
+                <img src={FEATURED_BRAND.logo} alt="边缘节点 官方品牌 Logo" width="76" height="76" />
+              </div>
+              <div>
+                <h3 style="font-size:1.4rem;margin-bottom:0.2rem;">{FEATURED_BRAND.name}</h3>
+                <div style="color:var(--brand-blue);font-weight:600;font-size:0.88rem;">{FEATURED_BRAND.positioning}</div>
+                <div style="color:var(--text-muted);font-size:0.8rem;margin-top:0.2rem;">
+                  官网域名：{FEATURED_BRAND.officialDomain} · 核验：{FEATURED_BRAND.lastVerifiedAt}
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:0.94rem;margin-bottom:1rem;">{FEATURED_BRAND.detailSummary}</p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+              <a
+                href={FEATURED_BRAND.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="btn btn-primary"
+              >
+                访问边缘节点官方入口
+              </a>
+              <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary">
+                查看边缘节点完整档案
+              </a>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:0.85rem;">
+            <div style="background:#ffffff;border:1px solid var(--border-light);border-radius:var(--radius-md);padding:1rem;">
+              <h4 style="font-size:0.96rem;margin-bottom:0.6rem;">核心技术参数</h4>
+              <div style="display:grid;gap:0.4rem;font-size:0.88rem;">
+                <div><strong>线路架构：</strong>{FEATURED_BRAND.lineArchitecture}</div>
+                <div><strong>节点覆盖：</strong>{FEATURED_BRAND.regions.join('、')}</div>
+                <div><strong>代理协议：</strong>{FEATURED_BRAND.protocols.join(' / ')}</div>
+                <div><strong>设备限制：</strong>{FEATURED_BRAND.deviceLimit}</div>
+                <div><strong>客户端兼容：</strong>{FEATURED_BRAND.clientCompatibility.join('、')}</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>边缘节点套餐</th>
+                    <th>周期价格</th>
+                    <th>流量与倍率</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {FEATURED_BRAND.plans.map((p) => (
+                    <tr>
+                      <td><strong>{p.name}</strong></td>
+                      <td>
+                        {p.monthlyPrice ? `¥${p.monthlyPrice}/月` : p.annualPrice ? `¥${p.annualPrice}/年` : `¥${p.oneTimePrice} 一次性`}
+                      </td>
+                      <td>{p.monthlyTraffic || p.oneTimeTraffic} · {p.multiplier}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三屏：12 家机场品牌资料数据库（PC 端 4 列） -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">12 家统一品牌数据库</span>
+          <h2 class="section-title">机场品牌档案目录（按收录顺序展示）</h2>
+          <p class="section-desc">
+            全部 12 家品牌均配置独立 Logo、完整简介、线路/套餐摘要与对应官网注册入口，不生成虚假性能排名。
+          </p>
+        </div>
+        <a href="/airports/" class="btn btn-secondary btn-sm">查看全部档案明细 →</a>
+      </div>
+
+      <div class="grid-brands-4">
+        {BRANDS.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四屏：套餐账本 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">套餐账本</span>
+          <h2 class="section-title">12 家品牌套餐周期对照表</h2>
+          <p class="section-desc">
+            严格按「{BILLING_CYCLE_ORDER.map((c) => c.label).join(' → ')}」同口径排列，绝不把年付折算月均价冒充月付价格。
+          </p>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="/plans/" class="btn btn-primary btn-sm">进入完整套餐账本</a>
+          <a href="/compare/" class="btn btn-secondary btn-sm">品牌横向对比</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>代表套餐</th>
+              <th>月付</th>
+              <th>季付</th>
+              <th>半年付</th>
+              <th>年付</th>
+              <th>一次性</th>
+              <th>流量 / 倍率</th>
+              <th>详情与官网</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => {
+              const p = b.plans[0];
+              return (
+                <tr>
+                  <td>{String(b.order).padStart(2, '0')}</td>
+                  <td><strong><a href={`/airports/${b.slug}/`}>{b.name}</a></strong></td>
+                  <td>{p?.name ?? '标准套餐'}</td>
+                  <td>{p?.monthlyPrice ? `¥${p.monthlyPrice}` : '—'}</td>
+                  <td>{p?.quarterlyPrice ? `¥${p.quarterlyPrice}` : '—'}</td>
+                  <td>{p?.halfYearlyPrice ? `¥${p.halfYearlyPrice}` : '—'}</td>
+                  <td>{p?.annualPrice ? `¥${p.annualPrice}` : '—'}</td>
+                  <td>{p?.oneTimePrice ? `¥${p.oneTimePrice}` : '—'}</td>
+                  <td>{[p?.monthlyTraffic || p?.oneTimeTraffic, p?.multiplier].filter(Boolean).join(' · ') || '以官网为准'}</td>
+                  <td>
+                    <a href={`/airports/${b.slug}/`}>档案</a> ·{' '}
+                    <a href={b.officialUrl} target="_blank" rel="noopener noreferrer nofollow">官网</a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第五屏：选购路线和套餐计算工具 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">选购路线与成本估算</span>
+          <h2 class="section-title">有效流量与真实单 GB 成本计算器</h2>
+          <p class="section-desc">输入套餐价格、标称流量与常用节点倍率，快速算出扣除倍率后的真实可用流量与单 GB 成本。</p>
+        </div>
+        <a href="/buying-route/" class="btn btn-secondary btn-sm">查看完整选购路线 →</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:grid;gap:0.85rem;">
+            <div>
+              <label for="calc-price" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">套餐价格（元）</label>
+              <input id="calc-price" type="number" value="22" min="1" style="width:100%;padding:0.55rem;border:1px solid var(--border-strong);border-radius:8px;" />
+            </div>
+            <div>
+              <label for="calc-traffic" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">套餐标称流量（GB）</label>
+              <input id="calc-traffic" type="number" value="120" min="1" style="width:100%;padding:0.55rem;border:1px solid var(--border-strong);border-radius:8px;" />
+            </div>
+            <div>
+              <label for="calc-mult" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">常用节点倍率（如 1.0 或 2.0）</label>
+              <input id="calc-mult" type="number" value="1.0" step="0.1" min="0.1" style="width:100%;padding:0.55rem;border:1px solid var(--border-strong);border-radius:8px;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--bg-page);display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.5rem;">计算结果（同口径有效流量参考）：</div>
+          <div style="font-size:1.45rem;font-weight:800;color:var(--brand-navy);margin-bottom:0.5rem;" id="calc-effective">
+            实际可用流量：120.0 GB
+          </div>
+          <div style="font-size:1.15rem;font-weight:700;color:var(--brand-blue);margin-bottom:1rem;" id="calc-unit">
+            真实每 GB 成本：¥0.18 / GB
+          </div>
+          <div style="font-size:0.85rem;color:var(--text-muted);">
+            提示：选择全节点 1.0x 倍率的服务（如边缘节点、极连云、光年梯），标称流量即等于真实可用流量。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第六屏：线路图鉴 & 第七屏：设备适配矩阵 -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <span class="section-kicker">线路图鉴</span>
+          <h2 style="font-size:1.3rem;">IPLC / IEPL / BGP 中转与协议识别</h2>
+          <p style="font-size:0.92rem;color:var(--text-muted);">
+            理解物理专线、以太网专线与三网 BGP 中转的技术差异，对照 12 家品牌的节点地区分布与 VLESS/Trojan/Shadowsocks/Hysteria2 协议支持范围。
+          </p>
+          <a href="/lines/" class="btn btn-secondary btn-sm">进入线路图鉴 →</a>
+        </div>
+
+        <div class="card">
+          <span class="section-kicker">设备适配</span>
+          <h2 style="font-size:1.3rem;">Windows / macOS / iOS / Android 兼容矩阵</h2>
+          <p style="font-size:0.92rem;color:var(--text-muted);">
+            覆盖 Clash Verge Rev、Mihomo、Shadowrocket（小火箭）、v2rayN、FlClash 与 sing-box，明确区分官方明确支持与订阅格式兼容。
+          </p>
+          <a href="/devices/" class="btn btn-secondary btn-sm">进入设备适配矩阵 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第八屏：订阅管理与问题诊断 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid-2">
+        <a href="/subscriptions/" class="card" style="display:block;">
+          <span class="tag tag-blue">订阅管理</span>
+          <h3 style="margin-top:0.65rem;">订阅入口与注册入口区别 · 订阅更新与安全重置</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">厘清浏览器注册页面与客户端订阅链接的差异，防止误操作与订阅令牌泄露。</p>
+        </a>
+        <a href="/diagnostics/" class="card" style="display:block;">
+          <span class="tag tag-blue">问题诊断</span>
+          <h3 style="margin-top:0.65rem;">订阅失败 · 节点超时 · DNS 异常 · 套餐状态排查</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">系统化的自助诊断路径，快速定位系统时钟、端口冲突与协议不兼容问题。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第九屏：原创深度文章 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">原创内容矩阵</span>
+          <h2 class="section-title">深度支柱指南与长尾实操文章</h2>
+          <p class="section-desc">当前已收录 {ARTICLES.length} 篇原创深度文章，覆盖套餐计算、周期规则、品牌核验与客户端实操。</p>
+        </div>
+        <a href="/articles/" class="btn btn-secondary btn-sm">查看全部 {ARTICLES.length} 篇文章 →</a>
+      </div>
+
+      <div class="grid-3">
+        {featuredArticles.map((art) => (
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+              <span class="tag tag-blue">{art.categoryLabel}</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">{art.updatedAt}</span>
+            </div>
+            <h3 style="font-size:1.03rem;margin-bottom:0.45rem;">
+              <a href={`/articles/${art.slug}/`} style="color:var(--text-primary);">{art.title}</a>
+            </h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.75rem;">{art.summary}</p>
+            <a href={`/articles/${art.slug}/`} style="font-size:0.86rem;font-weight:600;">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第十屏：最近更新的品牌资料及常见问题 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">资料更新与 FAQ</span>
+          <h2 class="section-title">最近核验记录与高频常见问题</h2>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="/updates/" class="btn btn-secondary btn-sm">查看资料更新记录</a>
+          <a href="/faq/" class="btn btn-secondary btn-sm">完整 FAQ 中心</a>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        {homeFaqs.map((item, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>
+              <span>{item.question}</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p style="margin:0;color:var(--text-body);font-size:0.93rem;">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @media (min-width: 900px) {
+      .hero-compact-grid {
+        grid-template-columns: 1.35fr 0.85fr;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      const pEl = document.getElementById('calc-price');
+      const tEl = document.getElementById('calc-traffic');
+      const mEl = document.getElementById('calc-mult');
+      const effEl = document.getElementById('calc-effective');
+      const unitEl = document.getElementById('calc-unit');
+      function updateCalc() {
+        const price = parseFloat(pEl?.value || '0') || 0;
+        const traffic = parseFloat(tEl?.value || '0') || 0;
+        const mult = Math.max(0.1, parseFloat(mEl?.value || '1') || 1);
+        const eff = traffic / mult;
+        const unit = eff > 0 ? price / eff : 0;
+        if (effEl) effEl.textContent = `实际可用流量：${eff.toFixed(1)} GB`;
+        if (unitEl) unitEl.textContent = `真实每 GB 成本：¥${unit.toFixed(2)} / GB`;
+      }
+      [pEl, tEl, mEl].forEach((el) => el && el.addEventListener('input', updateCalc));
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="关于我们：梯子优选定位与编辑核验原则 | 梯子优选"
+  description="了解梯子优选（tizipick.blog）的建站目标、12 家品牌资料核验标准、不虚构数据的编辑准则与商业展示说明。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '关于我们' }]} />
+      <div class="prose" style="max-width:76ch;">
+        <h1>关于梯子优选（tizipick.blog）</h1>
+        <p>梯子优选是一个专注于 2026–2027 梯子推荐、机场品牌资料整理、套餐周期比较、跨境网络技术解析与客户端使用教程的中文专业信息门户。</p>
+        <h2>我们的信息整理原则</h2>
+        <ul>
+          <li><strong>真实核验：</strong>所有收录品牌的官方入口均定期进行可达性验证，公开页面只展示有真实依据的内容。</li>
+          <li><strong>拒绝虚假数据：</strong>不编造未公开确认的套餐价格、优惠码、虚拟测速得分或毫无依据的“全网第一”排名。</li>
+          <li><strong>同口径比较：</strong>坚持按月付、季付、半年付、年付、一次性独立分栏，帮助用户看清真实试错成本。</li>
+          <li><strong>商业透明：</strong>边缘节点为本站重点商业展示品牌，其余 11 家品牌均按统一档案结构客观收录。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

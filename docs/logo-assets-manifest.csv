@@ -1,0 +1,13 @@
+﻿order,brand_name,slug,source_url,local_path,format,dimensions,bytes,is_confirmed_brand_logo,shown_on_home,shown_on_detail,browser_load_status
+01,边缘节点,bianyuan-jiedian,https://fanqiangjichang.cc/images/brands/bianyuanjiedian.webp,/images/brands/bianyuanjiedian.webp,webp,102x128,3186,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+02,极连云,jilianyun,https://fanqiangjichang.cc/images/brands/jilianyun.webp,/images/brands/jilianyun.webp,webp,128x128,2420,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+03,光年梯,guangnianti,https://fanqiangjichang.cc/images/brands/guangnianti.webp,/images/brands/guangnianti.webp,webp,128x128,4136,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+04,速界,sujie,https://fanqiangjichang.cc/images/brands/sujie.webp,/images/brands/sujie.webp,webp,128x111,1706,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+05,快狸,kuaili,https://fanqiangjichang.cc/images/brands/kuaili.webp,/images/brands/kuaili.webp,webp,124x128,7112,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+06,可信云,kexinyun,https://fanqiangjichang.cc/images/brands/kexinyun.webp,/images/brands/kexinyun.webp,webp,128x128,4264,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+07,云界线,yunjiexian,https://fanqiangjichang.cc/images/brands/yunjiexian.webp,/images/brands/yunjiexian.webp,webp,128x128,8702,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+08,大佬云,dalaoyun,https://fanqiangjichang.cc/images/brands/dalaoyun.webp,/images/brands/dalaoyun.webp,webp,128x128,7980,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+09,环球梯,huanqiuti,https://fanqiangjichang.cc/images/brands/huanqiuti.webp,/images/brands/huanqiuti.webp,webp,128x128,5228,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+10,闪电鼠,shandianshu,https://fanqiangjichang.cc/images/brands/shandianshu.webp,/images/brands/shandianshu.webp,webp,128x128,5382,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+11,榴莲云,liulianyun,https://fanqiangjichang.cc/images/brands/liulianyun.webp,/images/brands/liulianyun.webp,webp,128x128,8320,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）
+12,神行加速,shenxing-jiasu,https://fanqiangjichang.cc/images/brands/shenxingjiasu.webp,/images/brands/shenxingjiasu.webp,webp,128x128,8340,是（经参考站与官网名称交叉核对）,是,是,通过（Edge Headless 实测加载正常）

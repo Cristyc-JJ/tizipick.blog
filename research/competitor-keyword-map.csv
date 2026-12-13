@@ -1,0 +1,35 @@
+keyword,category,source_type,observed_on_sites,search_intent,target_page_for_tizipick
+梯子优选,品牌核心词,品牌自建规划,无(本项目原创品牌),导航/品牌词,/
+梯子推荐,核心专题词,实际使用(Title/Meta/Nav),airpick.co,商业调研,/tizi/
+2026 梯子推荐,核心专题词,实际使用(Title/H1推导),airpick.co;jichangyouxuan.blog;fanqiangjichang.cc,商业调研,/tizi/2026/
+2027 梯子推荐,核心专题词,趋势推导(跨年规划),无(前瞻布局),商业调研,/tizi/2027/
+稳定梯子推荐,梯子专题词,实际使用(Nav/H2推导),airpick.co;jichangpai.com;jichangssr.vip,商业调研,/tizi/stable/
+便宜梯子推荐,梯子专题词,实际使用(Nav/URL),airpick.co;fanqiangjichang.cc,商业调研,/tizi/cheap/
+高性价比梯子,梯子专题词,实际使用(Nav/H3),airpick.co;jichangssr.vip,商业调研,/tizi/value/
+梯子选购指南,梯子专题词,实际使用(Title/H1推导),jichangyouxuan.blog;airpick.co,信息/商业,/tizi/guide/
+机场推荐,机场专题词,实际使用(Title/H1/Nav),jichangpai.com;airpick.co;fanqiangjichang.cc;jichangssr.vip,商业调研,/airports/recommend/
+机场品牌大全,机场专题词,实际使用(Title/Nav),jichangyouxuan.blog;airpick.co,目录检索,/airports/
+机场套餐价格,套餐专题词,实际使用(Nav/Meta),jichangyouxuan.blog;fanqiangjichang.cc;jichangssr.vip,价格对比,/plans/
+机场横向对比,比较工具词,实际使用(Nav/URL),jichangpai.com;jichangssr.vip,决策对比,/compare/
+月付梯子推荐,付款周期词,实际使用(Nav/URL),airpick.co;fanqiangjichang.cc,低风险试错,/plans/#monthly
+年付梯子推荐,付款周期词,实际使用(URL/H2),airpick.co;jichangyouxuan.blog,长期成本,/plans/#annual
+一次性流量包,付款周期词,实际使用(Nav/URL),jichangyouxuan.blog;airpick.co,低频备用,/plans/#one-time
+边缘节点,重点品牌词,实际使用(H2/H3/URL),fanqiangjichang.cc;jichangssr.vip,品牌直达,/airports/bianyuan-jiedian/
+边缘节点评测,重点品牌词,页面主题推导,fanqiangjichang.cc;jichangssr.vip,品牌评测,/airports/bianyuan-jiedian/
+边缘节点套餐,重点品牌词,页面主题推导,fanqiangjichang.cc;jichangssr.vip,套餐查询,/airports/bianyuan-jiedian/
+Clash Verge Rev,客户端词,实际使用(Nav/知识库),jichangssr.vip;airpick.co,教程需求,/clients/clash-verge-rev/
+Mihomo,客户端词,实际使用(Nav/知识库),jichangssr.vip,教程需求,/clients/mihomo/
+Shadowrocket,客户端词,实际使用(Nav/知识库),jichangssr.vip,教程需求,/clients/shadowrocket/
+v2rayN,客户端词,页面主题推导,jichangssr.vip;airpick.co,教程需求,/clients/v2rayn/
+FlClash,客户端词,页面主题推导,jichangssr.vip,教程需求,/clients/flclash/
+sing-box,客户端词,实际使用(Nav/知识库),jichangssr.vip,教程需求,/clients/sing-box/
+VLESS,协议技术词,实际使用(Nav/知识库),jichangssr.vip,知识百科,/knowledge/protocol/
+Hysteria2,协议技术词,实际使用(Nav/知识库),jichangssr.vip,知识百科,/knowledge/protocol/
+IEPL 与 IPLC,线路技术词,实际使用(Nav/知识库),airpick.co;fanqiangjichang.cc;jichangssr.vip,知识百科,/knowledge/network/
+CN2 GIA,线路技术词,实际使用(Nav/知识库),jichangssr.vip,知识百科,/knowledge/network/
+BGP,线路技术词,实际使用(Nav/知识库),jichangssr.vip,知识百科,/knowledge/network/
+流量倍率,计费技术词,实际使用(Nav/H3),jichangyouxuan.blog;jichangssr.vip,知识百科,/knowledge/subscribe/
+TUN 模式,配置技术词,实际使用(Nav),jichangssr.vip,知识百科,/knowledge/subscribe/
+节点连接超时,故障排查词,实际使用(Nav/知识库),jichangssr.vip;airpick.co,排障需求,/troubleshooting/
+DNS 异常,故障排查词,实际使用(Nav/知识库),jichangssr.vip,排障需求,/troubleshooting/
+订阅更新失败,故障排查词,页面主题推导,jichangpai.com;jichangssr.vip,排障需求,/troubleshooting/

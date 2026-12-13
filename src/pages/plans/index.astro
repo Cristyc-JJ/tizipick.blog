@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BRANDS } from '../../data/brands/index';
+import { BILLING_CYCLE_ORDER } from '../../data/brand-config';
+---
+
+<BaseLayout
+  title="梯子套餐价格对比：月付、季付、半年付、年付与一次性套餐 | 梯子优选"
+  description="梯子优选套餐账本严格按月付→季付→半年付→年付→一次性同口径对比 12 家机场品牌套餐价格、月度流量与流量倍率。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '套餐账本' }]} />
+      <h1>梯子套餐价格对比：月付、季付、半年付、年付与一次性套餐</h1>
+      <p style="max-width:74ch;color:var(--text-muted);margin-bottom:1.5rem;">
+        本页严格按照 <strong>{BILLING_CYCLE_ORDER.map((c) => c.label).join(' → ')}</strong> 的顺序组织套餐评估。所有周期必须在同一计费口径下比较，绝不将年付折算月均价冒充月付价格展示。
+      </p>
+
+      <div class="grid-3" style="margin-bottom:2.25rem;">
+        <div id="monthly" class="card">
+          <span class="tag tag-blue">1. 月付</span>
+          <h2 style="margin-top:0.6rem;font-size:1.12rem;">月付试错首选</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">适合首次接入新品牌，以最低资金风险实测晚高峰延迟、丢包率与本地宽带兼容性。</p>
+        </div>
+        <div id="quarterly" class="card">
+          <span class="tag tag-blue">2. 季付 / 3. 半年付</span>
+          <h2 style="margin-top:0.6rem;font-size:1.12rem;">阶段性稳定使用</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">在月付确认稳定后，选择季付或半年付通常可获得比单月更优的周期单价。</p>
+        </div>
+        <div id="annual" class="card">
+          <span class="tag tag-blue">4. 年付 / 5. 一次性</span>
+          <h2 style="margin-top:0.6rem;font-size:1.12rem;">长期主用与备用流量包</h2>
+          <p id="one-time" style="font-size:0.9rem;color:var(--text-muted);margin:0;">年付适合已长期验证的主力服务；一次性不限时流量包适合低频查阅与应急备用。</p>
+        </div>
+      </div>
+
+      <h2>12 家品牌套餐价格全量对比表（按月付 → 季付 → 半年付 → 年付 → 一次性）</h2>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem;">
+        以下展示各品牌公开参考套餐档位，所有价格均严格按各自计费周期分栏列示；实时价格与活动请以官网控制台结算页为准。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月付</th>
+              <th>季付</th>
+              <th>半年付</th>
+              <th>年付</th>
+              <th>一次性</th>
+              <th>流量 / 倍率</th>
+              <th>官网入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.flatMap((b) =>
+              b.plans.map((p, idx) => (
+                <tr>
+                  <td>
+                    {idx === 0 ? (
+                      <>
+                        <strong><a href={`/airports/${b.slug}/`}>{b.name}</a></strong>
+                        {b.isFeatured && <span class="tag tag-blue" style="margin-left:0.35rem;">重点</span>}
+                      </>
+                    ) : (
+                      <span style="color:var(--text-muted);font-size:0.85rem;">{b.name}</span>
+                    )}
+                  </td>
+                  <td><strong>{p.name}</strong></td>
+                  <td>{p.monthlyPrice ? `¥${p.monthlyPrice}` : '—'}</td>
+                  <td>{p.quarterlyPrice ? `¥${p.quarterlyPrice}` : '—'}</td>
+                  <td>{p.halfYearlyPrice ? `¥${p.halfYearlyPrice}` : '—'}</td>
+                  <td>{p.annualPrice ? `¥${p.annualPrice}` : '—'}</td>
+                  <td>{p.oneTimePrice ? `¥${p.oneTimePrice}` : '—'}</td>
+                  <td>{[p.monthlyTraffic || p.oneTimeTraffic, p.multiplier].filter(Boolean).join(' · ') || '—'}</td>
+                  <td>
+                    <a href={b.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
+                      官网查看
+                    </a>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:2rem;">
+        <h3 style="margin-top:0;">延伸阅读：流量倍率与有效成本计算</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="/articles/lt-09-comparing-billing-cycles/" class="btn btn-secondary btn-sm">月付/季付/半年付/年付怎么选？</a>
+          <a href="/articles/lt-03-multiplier-deduction-impact/" class="btn btn-secondary btn-sm">流量倍率如何影响扣费？</a>
+          <a href="/articles/lt-01-nominal-vs-effective-traffic/" class="btn btn-secondary btn-sm">计算实际可用流量</a>
+          <a href="/compare/" class="btn btn-secondary btn-sm">进入品牌横向对比工具</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

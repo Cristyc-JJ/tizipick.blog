@@ -1,0 +1,69 @@
+---
+import type { BrandProfile } from '../data/brand-config';
+
+interface Props {
+  brand: BrandProfile;
+  showFullDetails?: boolean;
+}
+
+const { brand, showFullDetails = false } = Astro.props;
+const leadPlan = brand.plans[0];
+---
+
+<article class:list={['card', { 'card-featured': brand.isFeatured }]} style="display:flex;flex-direction:column;">
+  <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
+    <div class="brand-logo-box">
+      <img
+        src={brand.logo}
+        alt={`${brand.name} 官方品牌 Logo`}
+        width="56"
+        height="56"
+        loading="lazy"
+      />
+    </div>
+    <div style="min-width:0;flex:1;">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+        <h3 style="margin:0;font-size:1.08rem;">
+          <a href={`/airports/${brand.slug}/`} style="color:inherit;">{brand.name}</a>
+        </h3>
+        {brand.isFeatured && (
+          <span class="tag tag-blue">重点展示</span>
+        )}
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.15rem;">
+        {brand.officialDomain}
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:0.87rem;color:var(--text-body);margin-bottom:0.85rem;flex:1;">
+    {brand.cardSummary}
+  </p>
+
+  <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.9rem;padding-top:0.7rem;border-top:1px solid var(--border-light);display:grid;gap:0.25rem;">
+    <div><strong>线路：</strong>{brand.lineArchitecture}</div>
+    <div>
+      <strong>套餐：</strong>
+      {leadPlan?.monthlyPrice ? `¥${leadPlan.monthlyPrice}/月起` : '以官网为准'}
+      {leadPlan?.monthlyTraffic && leadPlan.monthlyTraffic !== '以官网实时档位为准' ? `（${leadPlan.monthlyTraffic}）` : ''}
+    </div>
+    <div><strong>协议：</strong>{brand.protocols.join(' / ')}</div>
+    <div><strong>设备：</strong>{brand.deviceLimit}</div>
+    {showFullDetails && <div><strong>地区：</strong>{brand.regions.slice(0, 4).join('、')}</div>}
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+    <a href={`/airports/${brand.slug}/`} class="btn btn-secondary btn-sm" style="flex:1 1 auto;">
+      品牌详情
+    </a>
+    <a
+      href={brand.officialUrl}
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      class="btn btn-primary btn-sm"
+      style="flex:1 1 auto;"
+    >
+      访问官网
+    </a>
+  </div>
+</article>

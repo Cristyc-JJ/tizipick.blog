@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="订阅机制与配置百科：流量倍率、订阅转换、DNS、TUN 模式与分流规则 | 梯子优选"
+  description="深入解析机场订阅机制、流量倍率计算、订阅转换安全注意事项、DNS 解析（Fake-IP/Redir-Host）、TUN 模式与系统代理的区别。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '网络知识', href: '/knowledge/' }, { label: '订阅与配置机制' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>订阅机制、流量倍率、DNS 与 TUN 模式百科</h1>
+          <ul>
+            <li><strong>流量倍率：</strong>实际扣费流量 = 传输流量 × 节点倍率。日常使用优先选择标注 1.0x 的节点。</li>
+            <li><strong>订阅转换：</strong>优先直接使用机场官网原生的 Clash / Shadowrocket / sing-box 订阅链接，避免把个人 Token 暴露给来历不明的在线转换站。</li>
+            <li><strong>系统代理 vs TUN 模式：</strong>系统代理仅接管浏览器与遵循系统设置的应用；TUN 模式通过虚拟网卡接管系统底层流量，适合终端命令行与桌面客户端。</li>
+            <li><strong>DNS 与分流规则：</strong>借助 Rule-Set / GeoSite 实现国内网站直连、境外流量走代理，同时通过 Fake-IP 减少 DNS 泄露与首包等待。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+            <a href="/articles/lt-03-multiplier-deduction-impact/" class="btn btn-primary btn-sm">流量倍率扣费实例</a>
+            <a href="/articles/pillar-06-official-vs-subscription-urls/" class="btn btn-secondary btn-sm">官网与订阅入口识别</a>
+            <a href="/articles/lt-40-expired-sub-link-vs-expired-plan/" class="btn btn-secondary btn-sm">订阅失效与套餐到期区分</a>
+          </div>
+        </div>
+        <aside>
+          <div class="card">
+            <h3 style="font-size:1.05rem;">客户端配置入口</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/clients/clash-verge-rev/">Clash Verge Rev</a></li>
+              <li><a href="/clients/shadowrocket/">Shadowrocket 小火箭</a></li>
+              <li><a href="/clients/sing-box/">sing-box</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { FEATURED_BRAND } from '../data/brands/index';
+---
+
+<BaseLayout
+  title="选购路线：首次购买核对、月付年付判断与流量预算估算 | 梯子优选"
+  description="梯子优选选购路线指南：梳理首次购买前的核对事项、月付与年付的决策逻辑、不同预算套餐判断及月均流量使用估算方法。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '选购路线' }]} />
+      <h1>2026–2027 梯子选购路线与决策流程</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        购买网络代理服务前，按「场景盘点 → 流量估算 → 周期选择 → 品牌核验 → 客户端准备」五步走，能避免绝大多数隐性倍率消耗与退款纠纷。
+      </p>
+
+      <div class="grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <span class="tag tag-blue">Step 1 · 核对前置条件</span>
+          <h2 style="margin-top:0.6rem;font-size:1.15rem;">首次购买前必须核对的 5 件事</h2>
+          <ul style="margin-bottom:0;font-size:0.92rem;">
+            <li>确认官网注册入口真实可用（参考<a href="/airports/">12 家品牌档案</a>）。</li>
+            <li>核对常用节点流量倍率（优先选择 1.0x 透明计费）。</li>
+            <li>确认同时在线设备上限是否覆盖手机与电脑。</li>
+            <li>确认支持标准订阅格式（Clash / Shadowrocket / sing-box）。</li>
+            <li>了解虚拟商品退款条款，优先从月付档位开始试错。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">Step 2 · 周期与预算判断</span>
+          <h2 style="margin-top:0.6rem;font-size:1.15rem;">月付、年付与一次性流量包怎么选？</h2>
+          <ul style="margin-bottom:0;font-size:0.92rem;">
+            <li><strong>新接入试错：</strong>先选月付（如 ¥15–¥25 档位）实测晚高峰。</li>
+            <li><strong>轻量长期：</strong>验证稳定后可评估 ¥89–¥98 限时年付。</li>
+            <li><strong>低频应急：</strong>每月用不满 15GB 可选不限时一次性包（如边缘节点 100G / 极连云 600G）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-featured">
+        <h2 style="margin-top:0;font-size:1.2rem;">重点参考起点：{FEATURED_BRAND.name}</h2>
+        <p>{FEATURED_BRAND.cardSummary}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary btn-sm">查看边缘节点完整档案</a>
+          <a href="/plans/" class="btn btn-primary btn-sm">进入套餐账本比较</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

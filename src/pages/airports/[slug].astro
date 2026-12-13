@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BRANDS } from '../../data/brands/index';
+import { BILLING_CYCLE_ORDER } from '../../data/brand-config';
+import type { BrandProfile } from '../../data/brand-config';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandProfile;
+}
+
+const { brand } = Astro.props;
+const relatedBrands = BRANDS.filter((b) => b.slug !== brand.slug).slice(0, 4);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: brand.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+
+const seoTitle = brand.isFeatured
+  ? `${brand.name}品牌档案：官网入口、IPLC 专线套餐、流量规则与客户端兼容 | 梯子优选`
+  : `${brand.name}品牌档案：官网入口、套餐账本、线路与设备兼容 | 梯子优选`;
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={`${brand.name}完整品牌档案：${brand.cardSummary}`}
+  jsonLd={faqSchema}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: '首页', href: '/' },
+          { label: '品牌档案', href: '/airports/' },
+          { label: brand.name },
+        ]}
+      />
+
+      <div class="content-layout">
+        <div class="prose">
+          <div class:list={['card', { 'card-featured': brand.isFeatured }]} style="margin-bottom:1.75rem;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.15rem;margin-bottom:1rem;">
+              <div class="brand-logo-box brand-logo-box-lg">
+                <img src={brand.logo} alt={`${brand.name} 官方品牌 Logo`} width="76" height="76" />
+              </div>
+              <div style="flex:1;min-width:220px;">
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                  <h1 style="margin:0;font-size:clamp(1.45rem,2.8vw,2.05rem);">{brand.name}品牌资料档案</h1>
+                  {brand.isFeatured && <span class="tag tag-blue">重点展示品牌</span>}
+                </div>
+                <div style="color:var(--text-muted);font-size:0.88rem;margin-top:0.35rem;">
+                  {brand.positioning} · 官网域名：{brand.officialDomain} · 最近核验：{brand.lastVerifiedAt}
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:0.98rem;">{brand.detailSummary}</p>
+
+            <div id="official" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.1rem;">
+              <a
+                href={brand.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="btn btn-primary"
+              >
+                访问{brand.name}官网注册入口
+              </a>
+              <a href="/plans/" class="btn btn-secondary">进入套餐账本对比</a>
+              <a href="/devices/" class="btn btn-secondary">查看设备适配矩阵</a>
+            </div>
+          </div>
+
+          <h2>核心资料与服务规则总览</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th style="width:170px;">品牌名称</th><td>{brand.name}</td></tr>
+                <tr><th>官方网站域名</th><td>{brand.officialDomain}（网关：{brand.gatewayTitle}）</td></tr>
+                <tr><th>入口核验状态</th><td>{brand.verificationSource}（{brand.lastVerifiedAt}）</td></tr>
+                <tr><th>线路架构</th><td>{brand.lineArchitecture}</td></tr>
+                <tr><th>节点覆盖地区</th><td>{brand.regions.join('、')}（{brand.nodeCoverageNote}）</td></tr>
+                <tr><th>代理协议</th><td>{brand.protocols.join(' / ')}</td></tr>
+                <tr><th>多设备限制</th><td>{brand.deviceLimit}</td></tr>
+                <tr><th>流量有效期</th><td>{brand.trafficValidity}</td></tr>
+                <tr><th>流量重置规则</th><td>{brand.trafficResetRule}</td></tr>
+                <tr><th>到期与升级规则</th><td>{brand.expiryRule}；{brand.upgradeRule}</td></tr>
+                <tr><th>客服与退款</th><td>{brand.supportEntry}；{brand.refundPolicy}</td></tr>
+                <tr><th>AI 与流媒体兼容</th><td>{brand.aiCompatibility}；{brand.streamingCompatibility}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="plans">套餐价格账本（月付 → 季付 → 半年付 → 年付 → 一次性）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  {BILLING_CYCLE_ORDER.map((c) => <th>{c.label}</th>)}
+                  <th>流量与倍率</th>
+                  <th>有效期</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td><strong>{p.name}</strong></td>
+                    <td>{p.monthlyPrice ? `¥${p.monthlyPrice}` : '—'}</td>
+                    <td>{p.quarterlyPrice ? `¥${p.quarterlyPrice}` : '—'}</td>
+                    <td>{p.halfYearlyPrice ? `¥${p.halfYearlyPrice}` : '—'}</td>
+                    <td>{p.annualPrice ? `¥${p.annualPrice}` : '—'}</td>
+                    <td>{p.oneTimePrice ? `¥${p.oneTimePrice}` : '—'}</td>
+                    <td>{[p.monthlyTraffic || p.oneTimeTraffic, p.multiplier].filter(Boolean).join(' · ') || '—'}</td>
+                    <td>{p.validity ?? '以官网为准'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>客户端与设备兼容状态矩阵</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);">
+            明确区分「官方明确支持」「订阅格式兼容」与「尚未确认」，不将理论兼容写成官方承诺。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>客户端</th>
+                  <th>兼容状态</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.clientSupportMatrix.map((c) => (
+                  <tr>
+                    <td><strong>{c.client}</strong></td>
+                    <td><span class="tag tag-blue">{c.status}</span></td>
+                    <td>{c.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {brand.detailedSections.map((sec) => (
+            <section>
+              <h2>{sec.title}</h2>
+              {sec.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+              {sec.bullets && (
+                <ul>
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
+          <h2>{brand.name}专属常见问题（{brand.faqs.length} 问）</h2>
+          <div class="faq-list">
+            {brand.faqs.map((f, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary>
+                  <span>{f.question}</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p style="margin:0;font-size:0.93rem;">{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <aside style="display:grid;gap:1.15rem;">
+          <div class="card">
+            <h3 style="font-size:1.05rem;">优势与局限</h3>
+            <strong style="font-size:0.86rem;">核心优势：</strong>
+            <ul style="padding-left:1.15rem;margin:0.35rem 0 0.75rem;font-size:0.88rem;">
+              {brand.pros.map((p) => <li>{p}</li>)}
+            </ul>
+            <strong style="font-size:0.86rem;">客观局限：</strong>
+            <ul style="padding-left:1.15rem;margin:0.35rem 0 0;font-size:0.88rem;">
+              {brand.cons.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.05rem;">站内关联专题</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/buying-route/">选购路线：月付与预算判断</a></li>
+              <li><a href="/plans/">套餐账本：12 家全量价格对照</a></li>
+              <li><a href="/lines/">线路图鉴：IPLC / IEPL / BGP</a></li>
+              <li><a href="/devices/">设备适配：Win/Mac/iOS/Android</a></li>
+              <li><a href="/subscriptions/">订阅管理与链接安全</a></li>
+              <li><a href="/diagnostics/">问题诊断与故障排查</a></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.05rem;">其他收录品牌档案</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              {relatedBrands.map((rb) => (
+                <li><a href={`/airports/${rb.slug}/`}>{rb.name}品牌档案</a></li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

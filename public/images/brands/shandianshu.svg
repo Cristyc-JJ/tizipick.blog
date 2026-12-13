@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="闪电鼠 官方品牌标识">
+  <defs>
+    <linearGradient id="bg-shandianshu" x1="6" y1="6" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bg-shandianshu)"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#E0F2FE" stroke-opacity="0.38" stroke-width="1.5"/>
+  <path d="M64 22L40 52H58L54 76L80 44H62Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" fill="#38BDF8" fill-opacity="0.85"/>
+  <text x="60" y="101" text-anchor="middle" fill="#FFFFFF" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">闪电鼠</text>
+</svg>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ARTICLES } from '../../data/articles/index';
+---
+
+<BaseLayout
+  title="网络技术知识库：代理协议、线路架构、订阅机制与使用场景 | 梯子优选"
+  description="梯子优选网络知识库系统整理 SSR/Shadowsocks/V2Ray/VLESS/REALITY/Trojan/Hysteria2 协议、IEPL/IPLC/CN2 GIA/BGP 线路与订阅分流知识。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '网络知识' }]} />
+      <h1>网络技术知识库</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        理解底层代理协议、跨境传输线路与客户端分流机制，才能在选购梯子和排查网络故障时做出准确判断。
+      </p>
+
+      <div class="grid-2" style="margin-bottom:2.5rem;">
+        <a href="/knowledge/protocol/" class="card" style="display:block;">
+          <span class="tag tag-blue">协议百科</span>
+          <h2 style="margin-top:0.6rem;font-size:1.2rem;">现代代理协议对比（SSR / SS / VLESS / Hysteria2）</h2>
+          <p style="color:var(--text-muted);margin:0;">覆盖 SSR、Shadowsocks、V2Ray、VMess、VLESS、REALITY、Trojan 与 Hysteria2。</p>
+        </a>
+        <a href="/knowledge/network/" class="card" style="display:block;">
+          <span class="tag tag-blue">线路技术</span>
+          <h2 style="margin-top:0.6rem;font-size:1.2rem;">跨境线路架构（IEPL / IPLC / CN2 GIA / BGP）</h2>
+          <p style="color:var(--text-muted);margin:0;">解析内网专线、精品优化路由、BGP 多线入口与网络延迟/丢包率测试。</p>
+        </a>
+        <a href="/knowledge/subscribe/" class="card" style="display:block;">
+          <span class="tag tag-blue">订阅与配置</span>
+          <h2 style="margin-top:0.6rem;font-size:1.2rem;">订阅机制、流量倍率、DNS 与 TUN 模式</h2>
+          <p style="color:var(--text-muted);margin:0;">系统代理 vs TUN 模式、订阅转换安全、分流规则与流量倍率计算。</p>
+        </a>
+        <a href="/knowledge/scenarios/" class="card" style="display:block;">
+          <span class="tag tag-blue">使用场景</span>
+          <h2 style="margin-top:0.6rem;font-size:1.2rem;">跨境办公、AI 工具（ChatGPT/Gemini）与多设备配置</h2>
+          <p style="color:var(--text-muted);margin:0;">覆盖日常访问、远程办公、AI 辅助开发、流媒体与 Windows/macOS/iPhone 配置。</p>
+        </a>
+      </div>
+
+      <div class="section-header">
+        <h2>全部知识与选购文章（{ARTICLES.length} 篇）</h2>
+        <a href="/articles/" class="btn btn-secondary btn-sm">进入文章归档 →</a>
+      </div>
+      <div class="grid-3">
+        {ARTICLES.slice(0, 9).map((a) => (
+          <a href={`/articles/${a.slug}/`} class="card" style="display:block;">
+            <span class="tag">{a.categoryLabel}</span>
+            <h3 style="margin-top:0.6rem;font-size:1.02rem;">{a.title}</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">{a.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

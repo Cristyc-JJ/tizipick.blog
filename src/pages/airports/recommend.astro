@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS, FEATURED_BRAND } from '../../data/brands/index';
+---
+
+<BaseLayout
+  title="2026–2027 机场推荐与挑选方法：如何筛选稳定靠谱机场 | 梯子优选"
+  description="面向 2026–2027 年的机场推荐专题：从边缘节点等 12 家已核验品牌出发，讲解按月付试错、流量倍率、专线架构与客户端匹配的选择方法。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '机场品牌库', href: '/airports/' }, { label: '机场推荐' }]} />
+      <h1>2026–2027 机场推荐专题：先核验需求，再挑选品牌</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        梯子优选不制造主观评分榜单，而是结合重点展示品牌（边缘节点）与 12 家已核验品牌档案，帮助用户按真实预算、设备平台与客户端生态做出理性选择。
+      </p>
+
+      <div class="card card-featured" style="margin-bottom:2rem;">
+        <span class="tag tag-blue">重点推荐参考</span>
+        <h2 style="margin-top:0.6rem;">重点展示品牌：{FEATURED_BRAND.name}</h2>
+        <p>{FEATURED_BRAND.cardSummary}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary btn-sm">查看边缘节点完整档案</a>
+          <a href={FEATURED_BRAND.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary btn-sm">
+            访问边缘节点官网
+          </a>
+        </div>
+      </div>
+
+      <h2>全部 12 家收录品牌快速索引</h2>
+      <div class="grid-cards" style="margin-top:1rem;">
+        {BRANDS.map((b) => (
+          <BrandCard brand={b} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

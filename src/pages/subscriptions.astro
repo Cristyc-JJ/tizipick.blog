@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="梯子订阅管理指南：导入、更新、备份与多设备配置 | 梯子优选"
+  description="系统讲解梯子订阅链接与官网注册入口的区别、订阅导入、定时更新、失效备份及多设备安全配置规范。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '订阅管理' }]} />
+      <h1>梯子订阅管理指南：导入、更新、备份与多设备配置</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        很多新手容易把“官网注册链接”直接粘贴进客户端当成订阅使用。掌握订阅链接的生成、更新与安全重置机制，能避免 80% 的导入报错。
+      </p>
+
+      <div class="grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.15rem;">1. 官网注册入口 vs 订阅链接</h2>
+          <p style="font-size:0.92rem;"><strong>官网注册入口：</strong>用于浏览器打开线路检测页、注册账号、查看套餐与工单（如梯子优选品牌卡片上的「访问官网」）。</p>
+          <p style="font-size:0.92rem;margin:0;"><strong>订阅链接：</strong>购买套餐后在控制台内部生成的加密 URL，用于粘贴到 Clash Verge Rev 或 Shadowrocket 自动拉取节点。</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.15rem;">2. 订阅更新与失效排查</h2>
+          <ul style="font-size:0.92rem;margin:0;">
+            <li>建议开启客户端每 24 小时自动更新订阅。</li>
+            <li>发现节点全部消失或报错，先核对账号套餐是否到期。</li>
+            <li>如怀疑订阅泄露，立即去官网控制台点击「重置订阅链接」。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--bg-subtle);">
+        <h3 style="margin-top:0;">延伸教程</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="/articles/pillar-06-official-vs-subscription-urls/" class="btn btn-primary btn-sm">官网、注册与订阅入口识别指南</a>
+          <a href="/articles/lt-33-subscription-vs-signup-links/" class="btn btn-secondary btn-sm">订阅链接与注册链接区别</a>
+          <a href="/diagnostics/" class="btn btn-secondary btn-sm">进入问题诊断中心</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

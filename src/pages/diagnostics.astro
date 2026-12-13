@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="梯子连接问题排查：连接超时、速度慢与订阅异常解决指南 | 梯子优选"
+  description="梯子优选问题诊断中心：系统解决节点连接超时、晚高峰速度慢、订阅更新失败、DNS 异常与客户端不兼容问题。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '问题诊断' }]} />
+      <h1>梯子连接问题排查：连接超时、速度慢与订阅异常解决指南</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        遇到订阅无法更新、节点全部超时或连上后打不开网页时，按以下 6 类诊断路径逐项排查。
+      </p>
+
+      <div class="grid-3" style="margin-bottom:2rem;">
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem;">1. 订阅更新失败</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">先关闭客户端「系统代理」直连更新，或登录官网控制台确认订阅令牌未被重置。</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem;">2. 节点全线超时</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">优先校准设备系统时间（误差需小于 90 秒），并确认当月流量尚未耗尽。</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem;">3. 客户端协议不兼容</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">使用 VLESS/Hysteria2 节点时，需升级至基于 Mihomo 或 sing-box 的新版客户端。</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem;">4. DNS 解析异常</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">关闭浏览器内置安全 DNS 冲突，并在退出代理后刷新系统 DNS 缓存。</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem;">5. 套餐状态与到期</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">区分「月度流量用尽等待重置」与「账号周期到期未续费」。</p>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;font-size:1.1rem;">6. 命令行/软件不走代理</h2>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">在 Clash Verge Rev 或 sing-box 中启用「TUN 模式」接管底层流量。</p>
+        </div>
+      </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="/articles/lt-40-expired-sub-link-vs-expired-plan/" class="btn btn-primary btn-sm">订阅失效 vs 套餐到期排查</a>
+          <a href="/articles/lt-39-evaluating-node-count-changes/" class="btn btn-secondary btn-sm">订阅更新节点变化排查</a>
+          <a href="/articles/lt-16-subscription-vs-account-expiry/" class="btn btn-secondary btn-sm">账号与订阅状态区分</a>
+        </div>
+    </div>
+  </section>
+</BaseLayout>

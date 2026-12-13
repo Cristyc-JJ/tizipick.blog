@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="使用场景配置指南：跨境办公、AI 工具（ChatGPT/Gemini）、流媒体与多平台 | 梯子优选"
+  description="针对日常网络使用、跨境办公、远程办公、ChatGPT 与 Gemini 网络配置、流媒体使用及 Windows/macOS/iPhone 多设备连接的实战建议。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '网络知识', href: '/knowledge/' }, { label: '使用场景指南' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>不同使用场景下的梯子与客户端配置建议</h1>
+          <div class="grid-2" style="margin-top:1rem;">
+            <div class="card">
+              <h2 style="margin-top:0;font-size:1.12rem;">AI 工具使用（ChatGPT / Gemini）</h2>
+              <p style="font-size:0.92rem;">AI 服务对落地 IP 地区与纯净度较敏感（如部分地区不支持访问）。建议在客户端分流规则中为 OpenAI / Google Gemini 单独指定美国、日本、新加坡或台湾等支持地区的稳定节点。</p>
+            </div>
+            <div class="card">
+              <h2 style="margin-top:0;font-size:1.12rem;">跨境办公与远程办公</h2>
+              <p style="font-size:0.92rem;">开发工具、Git、Docker、海外 SaaS 协作平台建议开启 Clash Verge Rev 或 sing-box 的 TUN 模式，并准备备用流量包防止单线维护影响工作进度。</p>
+            </div>
+            <div class="card">
+              <h2 style="margin-top:0;font-size:1.12rem;">日常网络与流媒体使用</h2>
+              <p style="font-size:0.92rem;">日常查阅资料与高清视频观看时，务必保持客户端处于「规则（Rule）」模式，确保国内平台直连不浪费套餐流量，同时核对常用节点倍率。</p>
+            </div>
+            <div class="card">
+              <h2 style="margin-top:0;font-size:1.12rem;">多设备平台协同配置</h2>
+              <p style="font-size:0.92rem;">Windows 推荐 Clash Verge Rev / v2rayN，macOS 推荐 Clash Verge Rev / FlClash，iPhone 推荐 Shadowrocket。购买前注意核对账号同时在线设备数限制。</p>
+            </div>
+          </div>
+
+          <h2>平台专属使用指南</h2>
+          <ul>
+            <li><a href="/articles/lt-35-windows-client-sub-formats/">Windows 客户端订阅格式兼容清单</a></li>
+            <li><a href="/articles/lt-36-macos-client-sub-formats/">macOS 客户端订阅格式兼容清单</a></li>
+            <li><a href="/articles/lt-37-iphone-subscription-checklist/">iPhone 订阅格式核对清单</a></li>
+            <li><a href="/articles/lt-38-android-client-sub-checklist/">Android 客户端订阅格式核对清单</a></li>
+          </ul>
+        </div>
+        <aside>
+          <div class="card">
+            <h3 style="font-size:1.05rem;">推荐入口</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/airports/bianyuan-jiedian/">边缘节点品牌档案</a></li>
+              <li><a href="/airports/">12 家品牌数据库</a></li>
+              <li><a href="/plans/">套餐价格中心</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

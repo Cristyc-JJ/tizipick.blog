@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="梯子选购指南与新手避坑清单（2026–2027） | 梯子优选"
+  description="新手购买梯子完整指南：从识别机场与客户端区别、核验官网入口、月付试错到导入订阅全流程讲解。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '梯子推荐', href: '/tizi/' }, { label: '梯子选购指南' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>梯子选购指南：新手从零到稳定连接的完整路径</h1>
+          <p>如果你是第一次购买跨境网络代理服务，按以下四个步骤操作，可以最大程度避免买错套餐或无法使用的问题。</p>
+          <h2>第一步：先装好对应平台的开源/标准客户端</h2>
+          <p>Windows 与 macOS 建议先安装 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>，iPhone 准备 <a href="/clients/shadowrocket/">Shadowrocket（小火箭）</a>，Android 可用 <a href="/clients/flclash/">FlClash</a>。</p>
+          <h2>第二步：从梯子优选品牌库进入官网注册</h2>
+          <p>在 <a href="/airports/">12 家机场品牌数据库</a> 中选择目标品牌（可优先了解重点档案 <a href="/airports/bianyuan-jiedian/">边缘节点</a>），通过已核验的官网线路检测入口完成注册。</p>
+          <h2>第三步：优先月付开通并核对倍率与设备数</h2>
+          <p>付款前对照 <a href="/articles/lt-13-checking-concurrent-device-limit/">同时在线设备限制核对</a>，确认每月流量重置规则与同时在线设备数限制。</p>
+          <h2>第四步：复制订阅链接并开启规则分流</h2>
+          <p>在官网控制台复制订阅 URL 导入客户端，将代理模式设为「规则（Rule）」即可实现国内直连、境外自动代理。</p>
+        </div>
+        <aside>
+          <div class="card">
+            <h3 style="font-size:1.05rem;">新手必读文章</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/articles/pillar-01-buying-decision-guide/">梯子选购决策完整指南</a></li>
+              <li><a href="/articles/pillar-06-official-vs-subscription-urls/">官网、注册与订阅入口识别</a></li>
+              <li><a href="/articles/lt-41-why-verify-monthly-first/">为什么首次购买先核对月付？</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

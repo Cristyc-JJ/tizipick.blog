@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="隐私政策 | 梯子优选"
+  description="梯子优选（tizipick.blog）隐私政策：纯静态门户架构，不收集用户个人身份信息、不保存第三方订阅链接。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '隐私政策' }]} />
+      <div class="prose" style="max-width:76ch;">
+        <h1>隐私政策</h1>
+        <p>梯子优选（tizipick.blog）采用静态网页架构构建，所有文章、品牌资料与站内检索（Pagefind）均在本地浏览器完成，不要求用户注册账号。</p>
+        <h2>1. 信息收集说明</h2>
+        <p>本站不主动收集、存储您的姓名、邮箱、IP 历史记录或第三方机场订阅链接。当您点击外部品牌官网入口跳转后，相关注册与交易数据受目标网站各自的隐私政策约束。</p>
+        <h2>2. 本地存储</h2>
+        <p>站内对比工具与搜索组件仅在当前浏览器会话中运行，不会向外部服务器上传您的筛选偏好。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

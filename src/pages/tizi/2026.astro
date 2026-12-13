@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { FEATURED_BRAND } from '../../data/brands/index';
+---
+
+<BaseLayout
+  title="2026 梯子推荐：稳定节点、协议演进与机场选购标准 | 梯子优选"
+  description="2026 梯子推荐深度指南：解析 Mihomo 与 sing-box 客户端生态、VLESS/REALITY/Hysteria2 协议普及趋势及边缘节点等 12 家品牌核验入口。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '梯子推荐', href: '/tizi/' }, { label: '2026 梯子推荐' }]} />
+      <div class="content-layout">
+        <div class="prose">
+          <h1>2026 梯子推荐：实用选型标准与品牌核验</h1>
+          <p>2026 年的跨境网络代理生态已经全面转向「开源现代内核 + 标准订阅链接 + 多线中转/专线」架构。选择一款靠谱的梯子，不再只是看节点数量多少，而是看基础设施与客户端适配是否跟上最新标准。</p>
+
+          <h2>一、2026 年选择梯子的三个核心变化</h2>
+          <ul>
+            <li><strong>客户端内核升级：</strong>Clash 原版停更后，基于 Mihomo 内核的 Clash Verge Rev、FlClash 以及新一代 sing-box 成为桌面与移动端主流。</li>
+            <li><strong>协议抗干扰增强：</strong>Trojan、VLESS（REALITY）与基于 QUIC 的 Hysteria2 有效提升了复杂网络环境下的连通率。</li>
+            <li><strong>月付试错成为共识：</strong>理性用户普遍采用“先月付实测晚高峰，再决定长期续费”的风控策略。</li>
+          </ul>
+
+          <h2>二、重点品牌与数据库入口</h2>
+          <p>在梯子优选收录的 12 家品牌中，<strong>{FEATURED_BRAND.name}</strong> 作为首页重点展示品牌，支持全平台主流客户端订阅接入。建议先通过其官方线路检测入口注册后，在控制台查看实时月付档位与流量规则。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin:1rem 0 1.5rem;">
+            <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-secondary">查看边缘节点档案</a>
+            <a href={FEATURED_BRAND.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="btn btn-primary">访问边缘节点官网</a>
+            <a href="/airports/" class="btn btn-secondary">浏览全部 12 家品牌</a>
+          </div>
+        </div>
+
+        <aside style="display:grid;gap:1rem;">
+          <div class="card">
+            <h3 style="font-size:1.05rem;">相关专题与文章</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              <li><a href="/tizi/2027/">2027 梯子推荐前瞻</a></li>
+              <li><a href="/articles/pillar-01-buying-decision-guide/">2026–2027 梯子选购决策完整指南</a></li>
+              <li><a href="/articles/lt-48-first-week-post-purchase-audit/">购买后第一周核对清单</a></li>
+              <li><a href="/clients/clash-verge-rev/">Clash Verge Rev 使用教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

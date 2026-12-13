@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="更新记录（Changelog） | 梯子优选"
+  description="查看梯子优选（tizipick.blog）全站架构上线、12 家品牌入口核验与原创文章发布记录。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '更新记录' }]} />
+      <div class="prose" style="max-width:76ch;">
+        <h1>全站更新记录</h1>
+        <div class="card" style="margin-top:1rem;">
+          <h2 style="margin-top:0;font-size:1.15rem;">2026-12-12 · V1.0 正式建站上线</h2>
+          <ul>
+            <li>完成梯子优选原创 SVG 横版 Logo、方形图标与 Favicon 设计。</li>
+            <li>完成 12 家机场品牌数据库导入，全部官网入口完成 HTTP 200 实测核验（含云界线与榴莲云 HTTPS 入口核验）。</li>
+            <li>上线边缘节点重点展示专题、2026–2027 梯子推荐集群、套餐周期中心与品牌横向对比工具。</li>
+            <li>发布首批 26 篇原创中文文章、6 大客户端专题教程、4 大网络知识板块与 Pagefind 全文搜索。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

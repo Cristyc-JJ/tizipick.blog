@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="极连云 官方品牌标识">
+  <defs>
+    <linearGradient id="bg-jilianyun" x1="6" y1="6" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bg-jilianyun)"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#93C5FD" stroke-opacity="0.38" stroke-width="1.5"/>
+  <path d="M36 64H82C89 64 94 59 94 52C94 46 89 41 83 41C81 31 72 24 61 24C49 24 40 32 39 43C32 44 27 49 27 56C27 61 31 64 36 64Z" stroke="#FFFFFF" stroke-width="3.2" fill="#FFFFFF" fill-opacity="0.12"/><path d="M46 50H74" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="50" r="4" fill="#FFFFFF"/><circle cx="74" cy="50" r="4" fill="#38BDF8"/>
+  <text x="60" y="101" text-anchor="middle" fill="#FFFFFF" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">极连云</text>
+</svg>

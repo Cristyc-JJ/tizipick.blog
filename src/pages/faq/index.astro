@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const faqGroups = [
+  {
+    group: '一、梯子选购与品牌资料核验',
+    items: [
+      {
+        q: '梯子优选收录的 12 家品牌排序是性能排行榜吗？',
+        a: '不是。梯子优选按统一档案顺序收录 12 家机场品牌，其中边缘节点为首页重点商业展示品牌；我们不生成无实测依据的性能打分或虚假排行榜。',
+      },
+      {
+        q: '为什么部分品牌页面没有直接列出固定价格表？',
+        a: '因为 12 家品牌的官方线路检测入口在未登录状态下未公开完整价目表。梯子优选坚持不引用第三方过时旧价格，也不编造未知数据，建议直接通过已核验官网入口登录后查看实时套餐。',
+      },
+      {
+        q: '初次购买建议选月付还是年付？',
+        a: '强烈建议先买月付试错，在本地宽带晚高峰（20:00–23:30）实际使用 1–2 周确认稳定后，再评估季付、半年付或年付方案。',
+      },
+      {
+        q: '如何比较不同品牌的套餐价格？',
+        a: '必须按「月付 → 季付 → 半年付 → 年付 → 一次性」同口径比较，并结合节点流量倍率计算实际可用流量，不可将年付折算价冒充月付价。',
+      },
+    ],
+  },
+  {
+    group: '二、客户端、订阅与日常使用',
+    items: [
+      {
+        q: 'Windows 和 macOS 推荐用什么客户端？',
+        a: '推荐使用基于 Mihomo 内核的 Clash Verge Rev 或跨平台 FlClash；Windows 进阶用户也可选择支持多内核切换的 v2rayN。',
+      },
+      {
+        q: 'iPhone 和 iPad 怎么导入机场订阅？',
+        a: '需使用非中国大陆区 Apple ID 在 App Store 下载 Shadowrocket（小火箭），添加 Subscribe 类型订阅链接后，将全局路由设置为「配置」即可。',
+      },
+      {
+        q: '什么是流量倍率（如 1.0x / 2.0x）？',
+        a: '流量倍率决定扣费比例。使用 2.0x 节点消耗 1GB 实际网络流量会扣除 2GB 套餐余额，日常建议优先选择 1.0x 节点。',
+      },
+      {
+        q: '什么情况需要开启 TUN 模式？',
+        a: '当你需要让终端命令行（Git/npm/curl）、Docker 或不读取系统代理的桌面软件走代理时，可在 Clash Verge Rev 或 sing-box 中开启 TUN 模式。',
+      },
+    ],
+  },
+  {
+    group: '三、常见故障排查',
+    items: [
+      {
+        q: '节点全部显示连接超时怎么办？',
+        a: '先核对电脑/手机系统时间是否准确（误差需在 90 秒内），再检查套餐是否到期并手动更新一次订阅。',
+      },
+      {
+        q: '连接正常但网页打不开怎么解决？',
+        a: '多为 DNS 缓存或浏览器内置安全 DNS 冲突所致，尝试刷新系统 DNS 缓存并确认代理模式处于「规则（Rule）」。',
+      },
+    ],
+  },
+];
+
+const allFaqs = faqGroups.flatMap((g) => g.items);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ 常见问题中心：梯子选购、客户端配置与故障排查 | 梯子优选"
+  description="集中解答梯子选购、机场月付与倍率计算、Clash Verge Rev/Shadowrocket 订阅导入及节点超时排查等高频问题。"
+  jsonLd={faqSchema}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: 'FAQ 常见问题' }]} />
+      <h1>FAQ 常见问题解答中心</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        汇总梯子优选用户最常遇到的选购疑问、客户端使用细节与故障自查方法。
+      </p>
+
+      <div style="display:grid;gap:2rem;">
+        {faqGroups.map((grp) => (
+          <div>
+            <h2>{grp.group}</h2>
+            <div class="faq-list">
+              {grp.items.map((item, idx) => (
+                <details class="faq-item" open={idx === 0}>
+                  <summary>
+                    <span>{item.q}</span>
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <p style="margin:0;font-size:0.94rem;">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { CLIENTS } from '../../data/clients';
+---
+
+<BaseLayout
+  title="客户端使用教程：Clash Verge Rev、Mihomo、Shadowrocket、v2rayN、FlClash、sing-box | 梯子优选"
+  description="汇总 6 大主流代理客户端安装、订阅导入与分流配置教程，覆盖 Windows、macOS、iOS 与 Android 全平台。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '客户端教程' }]} />
+      <h1>代理客户端使用教程中心</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        购买机场服务后，需要通过对应平台的客户端导入订阅链接。梯子优选为您整理了 6 款主流开源及官方客户端的配置方法，全面适配边缘节点等 12 家收录品牌。
+      </p>
+
+      <div class="grid-3">
+        {CLIENTS.map((c) => (
+          <a href={`/clients/${c.slug}/`} class="card" style="display:block;">
+            <span class="tag tag-blue">{c.platforms}</span>
+            <h2 style="margin-top:0.65rem;font-size:1.2rem;">{c.name}</h2>
+            <p style="font-size:0.86rem;color:var(--brand-navy);font-weight:600;margin-bottom:0.5rem;">内核：{c.core}</p>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">{c.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ARTICLES } from '../../data/articles/index';
+
+const categories = [
+  { key: 'all', label: '全部文章' },
+  { key: 'pillar', label: '核心支柱（8 篇）' },
+  { key: 'tizi', label: '梯子推荐专题' },
+  { key: 'cost', label: '套餐与成本' },
+  { key: 'cycle', label: '周期与规则' },
+  { key: 'lines', label: '线路与协议' },
+  { key: 'client', label: '客户端教程' },
+  { key: 'ai', label: 'AI 与流媒体' },
+  { key: 'trade', label: '外贸跨境' },
+  { key: 'review', label: '评测与风控' },
+  { key: 'truth', label: '资料核验' },
+  { key: 'subscription', label: '订阅兼容' },
+  { key: 'decision', label: '购买决策' },
+];
+---
+
+<BaseLayout
+  title="原创文章中心：26 篇梯子选购、品牌介绍与客户端教程 | 梯子优选"
+  description="浏览梯子优选全部原创中文文章：覆盖 2026–2027 梯子选购指南、边缘节点品牌介绍、Clash Verge Rev/Shadowrocket 教程、IEPL/IPLC 与故障排查。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '原创文章' }]} />
+      <h1>原创文章与技术指南（共 {ARTICLES.length} 篇）</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:1.5rem;">
+        每篇文章均按独立搜索意图编写，包含可执行的配置步骤、常见问答与站内相关品牌、教程内链。
+      </p>
+
+      <div id="cat-filters" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            data-cat={cat.key}
+            class:list={['btn', 'btn-sm', idx === 0 ? 'btn-primary' : 'btn-secondary']}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div id="articles-grid" class="grid-3">
+        {ARTICLES.map((art) => (
+          <article class="card" data-category={art.category}>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+              <span class="tag tag-blue">{art.categoryLabel}</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">{art.updatedAt} · {art.readingMinutes} 分钟</span>
+            </div>
+            <h2 style="font-size:1.06rem;margin-bottom:0.5rem;">
+              <a href={`/articles/${art.slug}/`} style="color:var(--text-primary);">{art.title}</a>
+            </h2>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.9rem;">{art.summary}</p>
+            <a href={`/articles/${art.slug}/`} style="font-size:0.88rem;font-weight:600;">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const btns = document.querySelectorAll('#cat-filters button');
+      const cards = document.querySelectorAll('#articles-grid article');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cat = btn.getAttribute('data-cat');
+          btns.forEach(function (b) {
+            b.classList.remove('btn-primary');
+            b.classList.add('btn-secondary');
+          });
+          btn.classList.remove('btn-secondary');
+          btn.classList.add('btn-primary');
+          cards.forEach(function (card) {
+            if (cat === 'all' || card.getAttribute('data-category') === cat) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

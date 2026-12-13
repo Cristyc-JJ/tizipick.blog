@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { CLIENTS } from '../../data/clients';
+import type { ClientGuide } from '../../data/clients';
+import { FEATURED_BRAND } from '../../data/brands/index';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+interface Props {
+  client: ClientGuide;
+}
+
+const { client } = Astro.props;
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: `${client.name} 订阅导入与使用教程`,
+  description: client.summary,
+  step: client.steps.map((s, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: s.name,
+    text: s.text,
+  })),
+};
+---
+
+<BaseLayout
+  title={`${client.name} 使用教程与订阅导入配置指南 | 梯子优选`}
+  description={`${client.name}（${client.platforms}）完整使用教程：${client.summary}`}
+  jsonLd={howToSchema}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: '首页', href: '/' },
+          { label: '客户端教程', href: '/clients/' },
+          { label: client.name },
+        ]}
+      />
+
+      <div class="content-layout">
+        <div class="prose">
+          <span class="tag tag-blue">{client.platforms}</span>
+          <h1 style="margin-top:0.6rem;">{client.name} 使用教程与订阅配置指南</h1>
+          <p>{client.summary}</p>
+
+          <h2>核心特性</h2>
+          <ul>
+            <li><strong>底层内核：</strong>{client.core}</li>
+            {client.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+
+          <h2>快速上手 3 步流程</h2>
+          <ol>
+            {client.steps.map((s) => (
+              <li>
+                <strong>{s.name}：</strong>{s.text}
+              </li>
+            ))}
+          </ol>
+
+          <div class="card" style="background:var(--bg-subtle);margin-top:1.5rem;">
+            <h3 style="margin-top:0;">还没有可用的机场订阅链接？</h3>
+            <p style="margin-bottom:0.85rem;">可前往梯子优选重点档案「{FEATURED_BRAND.name}」或 12 家机场品牌数据库获取标准订阅格式服务。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+              <a href={`/airports/${FEATURED_BRAND.slug}/`} class="btn btn-primary btn-sm">查看边缘节点档案</a>
+              <a href="/airports/" class="btn btn-secondary btn-sm">查看 12 家品牌库</a>
+            </div>
+          </div>
+        </div>
+
+        <aside style="display:grid;gap:1rem;">
+          <div class="card">
+            <h3 style="font-size:1.05rem;">配套教程文章</h3>
+            <ul style="padding-left:1.2rem;margin:0;font-size:0.9rem;">
+              {client.relatedArticles.map((a) => (
+                <li><a href={a.href}>{a.label}</a></li>
+              ))}
+              <li><a href="/troubleshooting/">遇到报错？查看故障排查中心</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

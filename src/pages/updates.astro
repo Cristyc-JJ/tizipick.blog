@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { BRANDS } from '../data/brands/index';
+---
+
+<BaseLayout
+  title="资料更新记录：12 家品牌入口核验、Logo 导入与套餐修订日志 | 梯子优选"
+  description="记录梯子优选 12 家机场品牌的官网入口变化、Logo 资产导入、套餐信息核验及全站内容修订历史。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '资料更新' }]} />
+      <h1>品牌资料核验与全站更新记录</h1>
+      <p style="max-width:72ch;color:var(--text-muted);margin-bottom:2rem;">
+        所有品牌入口、Logo 资产与套餐参考信息的核验时间均在此公开留档，确保每条资料均可追溯。
+      </p>
+
+      <div class="card" style="margin-bottom:2rem;">
+        <h2 style="margin-top:0;font-size:1.15rem;">2026-12-12 · V2.0 全站资料与架构升级</h2>
+        <ul style="margin-bottom:0;">
+          <li>完成 12 家品牌正式 WebP Logo 核查与导入（`public/images/brands/*.webp`）。</li>
+          <li>核验全部 12 家官网线路检测入口（HTTP 200），启用云界线与榴莲云已验证 HTTPS 入口。</li>
+          <li>全面重构导航为「首页、选购路线、品牌档案、套餐账本、线路图鉴、设备适配、订阅管理、问题诊断、资料更新」。</li>
+          <li>扩充 12 家品牌独立档案至 3,500–7,000 字级深度资料，并上线全新差异化长尾文章矩阵。</li>
+        </ul>
+      </div>
+
+      <h2>12 家品牌最近核验状态一览</h2>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>品牌</th>
+              <th>官网域名</th>
+              <th>核验日期</th>
+              <th>资料来源说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td>{String(b.order).padStart(2, '0')}</td>
+                <td><strong><a href={`/airports/${b.slug}/`}>{b.name}</a></strong></td>
+                <td>{b.officialDomain}</td>
+                <td>{b.lastVerifiedAt}</td>
+                <td>{b.verificationSource}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

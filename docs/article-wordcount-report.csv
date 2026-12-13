@@ -1,0 +1,94 @@
+﻿type,slug,title,url,cjk_chars,total_nonspace_chars,status
+品牌档案,bianyuan-jiedian,边缘节点品牌资料档案,/airports/bianyuan-jiedian/,3783,5525,已完成
+品牌档案,dalaoyun,大佬云品牌资料档案,/airports/dalaoyun/,1994,2781,已完成
+品牌档案,guangnianti,光年梯品牌资料档案,/airports/guangnianti/,2209,3578,已完成
+品牌档案,huanqiuti,环球梯品牌资料档案,/airports/huanqiuti/,1990,2777,已完成
+品牌档案,jilianyun,极连云品牌资料档案,/airports/jilianyun/,2553,3787,已完成
+品牌档案,kexinyun,可信云品牌资料档案,/airports/kexinyun/,2083,3180,已完成
+品牌档案,kuaili,快狸品牌资料档案,/airports/kuaili/,2077,3026,已完成
+品牌档案,liulianyun,榴莲云品牌资料档案,/airports/liulianyun/,1987,2974,已完成
+品牌档案,recommend,2026–2027 机场推荐专题：先核验需求，再挑选品牌,/airports/recommend/,1553,2884,已完成
+品牌档案,shandianshu,闪电鼠品牌资料档案,/airports/shandianshu/,1980,2792,已完成
+品牌档案,shenxing-jiasu,神行加速品牌资料档案,/airports/shenxing-jiasu/,1990,2864,已完成
+品牌档案,sujie,速界品牌资料档案,/airports/sujie/,2179,3145,已完成
+品牌档案,yunjiexian,云界线品牌资料档案,/airports/yunjiexian/,2073,2999,已完成
+长尾文章,lt-01-nominal-vs-effective-traffic,梯子套餐标注流量与实际可用流量如何对应？避开标称数字误区,/articles/lt-01-nominal-vs-effective-traffic/,3602,5257,达标
+长尾文章,lt-02-monthly-traffic-reset-timing,机场套餐月流量什么时候重置？自然月1号与账单日重置的区别,/articles/lt-02-monthly-traffic-reset-timing/,3654,4510,达标
+长尾文章,lt-03-multiplier-deduction-impact,机场流量倍率如何影响实际扣除量？0.5x、1.0x 与 2.0x 扣费实例,/articles/lt-03-multiplier-deduction-impact/,3569,5072,达标
+长尾文章,lt-04-annual-to-monthly-cost-math,年付套餐折算月成本的正确算法：兼顾资金占用与风险折现,/articles/lt-04-annual-to-monthly-cost-math/,3602,4890,达标
+长尾文章,lt-05-onetime-vs-recurring-traffic,一次性流量包和周期流量包有什么区别？适用场景与成本核算,/articles/lt-05-onetime-vs-recurring-traffic/,3541,4633,达标
+长尾文章,lt-06-same-price-different-traffic,同价不同流量的套餐应该怎么比较？倍率、专线与并发权重拆解,/articles/lt-06-same-price-different-traffic/,3516,4826,达标
+长尾文章,lt-07-choosing-tier-by-monthly-usage,多档流量套餐如何根据月均用量选择？三类用户用量估算模型,/articles/lt-07-choosing-tier-by-monthly-usage/,3554,5422,达标
+长尾文章,lt-08-after-traffic-exhausted-rules,套餐流量用完后的规则如何核对？断网、限速与手动重置机制,/articles/lt-08-after-traffic-exhausted-rules/,3554,4225,达标
+长尾文章,lt-09-comparing-billing-cycles,月付、季付、半年付和年付如何比较？四周期风险与折扣平衡点,/articles/lt-09-comparing-billing-cycles/,3509,4409,达标
+长尾文章,lt-10-checking-annual-auto-renewal,年付套餐是否自动续费怎么确认？支付渠道与控制台账单核查,/articles/lt-10-checking-annual-auto-renewal/,3491,4093,达标
+长尾文章,lt-11-validity-vs-reset-date,套餐有效期与流量重置日期有什么区别？避免误判账号过期,/articles/lt-11-validity-vs-reset-date/,3484,4486,达标
+长尾文章,lt-12-refund-window-vs-free-trial,退款期限与免费试用有什么区别？虚拟订阅服务售后边界识别,/articles/lt-12-refund-window-vs-free-trial/,3501,4227,达标
+长尾文章,lt-13-checking-concurrent-device-limit,购买前如何核对同时在线设备限制？不限设备与 IP 风控机制解析,/articles/lt-13-checking-concurrent-device-limit/,3487,4244,达标
+长尾文章,lt-14-installed-vs-concurrent-devices,多设备安装与多设备同时在线有什么区别？避免账号风控误解,/articles/lt-14-installed-vs-concurrent-devices/,3497,4259,达标
+长尾文章,lt-15-plan-upgrade-remaining-traffic,套餐升级是否影响原有剩余流量？覆盖重置与折算叠加逻辑说明,/articles/lt-15-plan-upgrade-remaining-traffic/,3507,4229,达标
+长尾文章,lt-16-subscription-vs-account-expiry,订阅到期和账号到期如何区分？快速排查突发断连状态,/articles/lt-16-subscription-vs-account-expiry/,3495,4108,达标
+长尾文章,lt-17-verifying-official-site-and-signup,梯子品牌官网和注册入口如何核对？识别线路检测网关与防仿冒技巧,/articles/lt-17-verifying-official-site-and-signup/,3959,5273,达标
+长尾文章,lt-18-confirming-redirect-domain-changes,注册链接跳转域名变化如何确认？防屏蔽动态调度与参数保留,/articles/lt-18-confirming-redirect-domain-changes/,3788,4537,达标
+长尾文章,lt-19-logo-and-brand-name-mismatch,品牌 Logo 与官网名称不一致怎么核验？中英文品牌别名对照方法,/articles/lt-19-logo-and-brand-name-mismatch/,3655,5048,达标
+长尾文章,lt-20-what-timestamps-archives-need,品牌资料页面应该记录哪些更新时间？核验时效性判断标准,/articles/lt-20-what-timestamps-archives-need/,3572,4463,达标
+长尾文章,lt-21-resolving-multiple-price-versions,套餐价格出现多个版本时怎么判断？历史参考价与实时结算价优先级,/articles/lt-21-resolving-multiple-price-versions/,3576,4459,达标
+长尾文章,lt-22-verifying-coupon-scope-and-expiry,优惠码有效期和适用套餐如何核对？结算页折扣验证步骤,/articles/lt-22-verifying-coupon-scope-and-expiry/,3645,4280,达标
+长尾文章,lt-23-identifying-official-support-channels,官方客服入口和工单渠道如何识别？防范假冒客服与非官方群聊,/articles/lt-23-identifying-official-support-channels/,3683,4264,达标
+长尾文章,lt-24-reading-plan-changelog-records,品牌套餐变更记录应该怎么看？从修订日志判断服务稳定性,/articles/lt-24-reading-plan-changelog-records/,3555,4376,达标
+长尾文章,lt-25-region-count-vs-usable-nodes,节点地区数量和实际可用节点数有什么区别？别被节点总数误导,/articles/lt-25-region-count-vs-usable-nodes/,3589,4549,达标
+长尾文章,lt-26-reading-node-region-codes,节点名称中的地区代码怎么看？HK/JP/SG/TW/US 与倍率后缀解读,/articles/lt-26-reading-node-region-codes/,3529,5093,达标
+长尾文章,lt-27-understanding-iplc-iepl-labels,IPLC 与 IEPL 线路标签如何理解？内网专线与普通中转的技术区别,/articles/lt-27-understanding-iplc-iepl-labels/,3555,4755,达标
+长尾文章,lt-28-identifying-bgp-plus-dedicated,BGP 中转与专线组合应该如何识别？三网接入与跨境转发协同,/articles/lt-28-identifying-bgp-plus-dedicated/,3537,4451,达标
+长尾文章,lt-29-does-line-type-equal-speed,线路类型是否能够直接代表网络速度？负载、本地宽带与并发的影响,/articles/lt-29-does-line-type-equal-speed/,3534,4574,达标
+长尾文章,lt-30-coverage-claims-vs-node-list,节点地区覆盖范围与实际节点列表如何对照？导入订阅后的核验步骤,/articles/lt-30-coverage-claims-vs-node-list/,3522,4385,达标
+长尾文章,lt-31-matching-protocols-to-clients,代理协议与客户端支持范围如何核对？VLESS/Hysteria2 内核要求,/articles/lt-31-matching-protocols-to-clients/,3556,6068,达标
+长尾文章,lt-32-node-multiplier-and-traffic-drain,节点倍率和套餐流量扣除有什么关系？防止高倍率悄悄耗尽额度,/articles/lt-32-node-multiplier-and-traffic-drain/,3546,4732,达标
+长尾文章,lt-33-subscription-vs-signup-links,订阅链接和注册链接有什么区别？新手导入报错的最常见原因,/articles/lt-33-subscription-vs-signup-links/,3816,5270,达标
+长尾文章,lt-34-same-sub-different-client-views,同一订阅在不同客户端中显示不同的原因：UA 识别与协议过滤解析,/articles/lt-34-same-sub-different-client-views/,3706,5760,达标
+长尾文章,lt-35-windows-client-sub-formats,Windows 客户端订阅格式兼容清单：Clash Verge Rev、v2rayN 与 FlClash,/articles/lt-35-windows-client-sub-formats/,3570,6131,达标
+长尾文章,lt-36-macos-client-sub-formats,macOS 客户端订阅格式兼容清单：Apple Silicon M 系列芯片适配要点,/articles/lt-36-macos-client-sub-formats/,3552,6135,达标
+长尾文章,lt-37-iphone-subscription-checklist,iPhone 订阅格式核对清单：Shadowrocket 与 sing-box 导入与分流设置,/articles/lt-37-iphone-subscription-checklist/,3497,5797,达标
+长尾文章,lt-38-android-client-sub-checklist,Android 客户端订阅格式核对清单：FlClash、分应用代理与后台保活,/articles/lt-38-android-client-sub-checklist/,3559,5317,达标
+长尾文章,lt-39-evaluating-node-count-changes,订阅更新后节点数量变化如何判断？正常线路维护与异常清空区分,/articles/lt-39-evaluating-node-count-changes/,3715,4504,达标
+长尾文章,lt-40-expired-sub-link-vs-expired-plan,订阅链接失效与套餐到期如何区分？HTTP 403/404 报错与令牌重置识别,/articles/lt-40-expired-sub-link-vs-expired-plan/,3528,4460,达标
+长尾文章,lt-41-why-verify-monthly-first,首次购买梯子为什么应该先核对月付方案？本地宽带与晚高峰试错逻辑,/articles/lt-41-why-verify-monthly-first/,3581,4411,达标
+长尾文章,lt-42-low-usage-onetime-vs-monthly,低频使用如何比较一次性流量包和月付套餐？年耗量 150GB 临界点测算,/articles/lt-42-low-usage-onetime-vs-monthly/,3574,4683,达标
+长尾文章,lt-43-multi-device-traffic-budgeting,多设备家庭如何估算每月流量预算？电脑、手机与流媒体叠加表,/articles/lt-43-multi-device-traffic-budgeting/,3543,4749,达标
+长尾文章,lt-44-cross-border-work-checklist,跨境办公选购套餐前需要核对哪些参数？稳定性、TUN 模式与备用方案,/articles/lt-44-cross-border-work-checklist/,3535,4772,达标
+长尾文章,lt-45-verifying-ai-tool-support-claims,AI 工具访问支持声明应该如何验证？避开香港 IP 与纯净度测试,/articles/lt-45-verifying-ai-tool-support-claims/,3500,5081,达标
+长尾文章,lt-46-reading-streaming-unlock-claims,流媒体兼容声明中的地区和节点限制怎么看？4K 播放与倍率核对,/articles/lt-46-reading-streaming-unlock-claims/,3492,4916,达标
+长尾文章,lt-47-comparing-same-price-diff-traffic,两个价格相同但流量不同的套餐怎么比较？从纯流量走向综合评估,/articles/lt-47-comparing-same-price-diff-traffic/,3519,4934,达标
+长尾文章,lt-48-first-week-post-purchase-audit,购买后的第一周需要核对哪些事项？首周验收与自查清单,/articles/lt-48-first-week-post-purchase-audit/,3525,4213,达标
+新增文章,new-01-2026-2027-tizi-complete-guide,2026–2027 梯子推荐完整指南：如何选择稳定、高速且适合自己的梯子,/articles/new-01-2026-2027-tizi-complete-guide/,3566,5190,达标
+新增文章,new-02-beginner-tizi-airport-vpn-guide,新手梯子推荐入门：机场、VPN、代理服务有什么区别,/articles/new-02-beginner-tizi-airport-vpn-guide/,3384,4834,达标
+新增文章,new-03-stable-tizi-selection-guide,稳定梯子怎么选择：延迟、丢包、线路和晚高峰表现详解,/articles/new-03-stable-tizi-selection-guide/,3455,4671,达标
+新增文章,new-04-pc-tizi-windows-macos-guide,电脑梯子推荐指南：Windows、macOS 客户端与使用方案,/articles/new-04-pc-tizi-windows-macos-guide/,3236,5675,达标
+新增文章,new-05-airport-vs-vpn-differences,机场推荐与 VPN 推荐有什么区别：服务类型、适用场景和选择方法,/articles/new-05-airport-vs-vpn-differences/,3781,5331,达标
+新增文章,new-06-cheap-tizi-value-judgement,便宜梯子推荐：如何判断低价套餐是否值得选择,/articles/new-06-cheap-tizi-value-judgement/,3589,4961,达标
+新增文章,new-07-monthly-vs-longer-billing-cycles,月付机场推荐指南：月付、季付、半年付与年付如何比较,/articles/new-07-monthly-vs-longer-billing-cycles/,3579,4444,达标
+新增文章,new-08-unlimited-time-vs-pay-as-you-go,不限时流量机场与按量计费机场有什么区别,/articles/new-08-unlimited-time-vs-pay-as-you-go/,3614,4857,达标
+新增文章,new-09-iplc-dedicated-airport-guide,IPLC 专线机场是什么：技术原理、特点与选择注意事项,/articles/new-09-iplc-dedicated-airport-guide/,3576,5078,达标
+新增文章,new-10-iepl-vs-iplc-architecture,IEPL 与 IPLC 有什么区别：线路架构和使用场景对比,/articles/new-10-iepl-vs-iplc-architecture/,3453,4780,达标
+新增文章,new-11-bgp-transit-vs-direct-airports,BGP 中转机场与直连机场有什么区别,/articles/new-11-bgp-transit-vs-direct-airports/,3434,4450,达标
+新增文章,new-12-peak-hour-stability-judgement,晚高峰稳定梯子怎么判断：延迟、抖动、丢包与线路负载分析,/articles/new-12-peak-hour-stability-judgement/,3427,4727,达标
+新增文章,new-13-clash-subscription-selection-guide,Clash 机场推荐与订阅选择指南：配置格式、内核和规则说明,/articles/new-13-clash-subscription-selection-guide/,3883,6818,达标
+新增文章,new-14-shadowrocket-node-import-guide,Shadowrocket 小火箭节点导入完整教程,/articles/new-14-shadowrocket-node-import-guide/,3651,5592,达标
+新增文章,new-15-sing-box-subscription-and-client-guide,Sing-box 机场订阅配置与客户端使用指南,/articles/new-15-sing-box-subscription-and-client-guide/,3597,6856,达标
+新增文章,new-16-v2rayn-pc-tizi-configuration-guide,V2rayN 电脑梯子配置教程：订阅导入、节点管理与常见问题,/articles/new-16-v2rayn-pc-tizi-configuration-guide/,3680,5708,达标
+新增文章,new-17-chatgpt-dedicated-airport-selection,ChatGPT 专用机场怎么选：AI 服务网络连接与稳定性评估,/articles/new-17-chatgpt-dedicated-airport-selection/,3637,5970,达标
+新增文章,new-18-claude-proxy-configuration-guide,Claude 专用代理使用指南：连接要求、客户端配置与故障排查,/articles/new-18-claude-proxy-configuration-guide/,3598,6216,达标
+新增文章,new-19-streaming-netflix-disney-youtube-tiktok-guide,Netflix、Disney+、YouTube 4K 与 TikTok 网络连接指南,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,3583,5772,达标
+新增文章,new-20-foreign-trade-vpn-and-work-guide,外贸 VPN 推荐：海外办公与跨境业务网络选择指南,/articles/new-20-foreign-trade-vpn-and-work-guide/,3633,5257,达标
+新增文章,new-21-cross-border-ecommerce-vs-airport,跨境电商专线与普通机场代理有什么区别：亚马逊、独立站与多设备使用场景,/articles/new-21-cross-border-ecommerce-vs-airport/,3676,5031,达标
+新增文章,new-22-what-to-check-in-airport-reviews,机场评测应该看什么：线路、套餐、稳定性与服务质量评估标准,/articles/new-22-what-to-check-in-airport-reviews/,3629,4710,达标
+新增文章,new-23-how-to-read-tizi-rankings,梯子排行榜怎么看：推荐依据、评测指标与数据透明度,/articles/new-23-how-to-read-tizi-rankings/,3546,4632,达标
+新增文章,new-24-anti-runaway-airport-checklist,防跑路机场怎么判断：服务透明度、套餐风险与购买前核查方法,/articles/new-24-anti-runaway-airport-checklist/,3629,4468,达标
+支柱文章,pillar-01-buying-decision-guide,2026–2027 梯子选购决策完整指南：从需求拆解、周期试错到长期稳定评估,/articles/pillar-01-buying-decision-guide/,3970,5572,达标
+支柱文章,pillar-02-12-brands-verification-index,12 家梯子品牌资料与核验索引：官方入口实测、Logo 核对与数据来源分级,/articles/pillar-02-12-brands-verification-index/,3827,5680,达标
+支柱文章,pillar-03-plan-cost-and-traffic-math,梯子套餐价格、流量和真实成本计算指南：从标称流量到单 GB 有效成本,/articles/pillar-03-plan-cost-and-traffic-math/,3736,5849,达标
+支柱文章,pillar-04-billing-cycle-and-refund-rules,付款周期、续费、有效期与退款规则指南：购买前必看的合同边界,/articles/pillar-04-billing-cycle-and-refund-rules/,3795,4485,达标
+支柱文章,pillar-05-reading-line-and-node-info,梯子线路资料阅读与节点信息识别指南：看懂 IPLC、IEPL、BGP 与地区代码,/articles/pillar-05-reading-line-and-node-info/,3692,5163,达标
+支柱文章,pillar-06-official-vs-subscription-urls,品牌官网、注册入口与订阅入口识别指南：防钓鱼与防误操作手册,/articles/pillar-06-official-vs-subscription-urls/,3662,5133,达标
+支柱文章,pillar-07-device-subscription-matrix,Windows、macOS、iOS、Android 订阅兼容矩阵：四端客户端选型与实操,/articles/pillar-07-device-subscription-matrix/,3694,5891,达标
+支柱文章,pillar-08-reading-brand-changelog,梯子品牌资料变化与更新记录阅读指南：识别价格波动、域名迁移与规则调整,/articles/pillar-08-reading-brand-changelog/,3620,4621,达标

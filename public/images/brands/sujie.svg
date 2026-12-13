@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="速界 官方品牌标识">
+  <defs>
+    <linearGradient id="bg-sujie" x1="6" y1="6" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bg-sujie)"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#7DD3FC" stroke-opacity="0.38" stroke-width="1.5"/>
+  <circle cx="60" cy="48" r="21" stroke="#FFFFFF" stroke-width="3" fill="#FFFFFF" fill-opacity="0.08"/><ellipse cx="60" cy="48" rx="32" ry="10" transform="rotate(-18 60 48)" stroke="#38BDF8" stroke-width="3"/><circle cx="86" cy="39" r="4" fill="#FFFFFF"/>
+  <text x="60" y="101" text-anchor="middle" fill="#FFFFFF" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">速界</text>
+</svg>

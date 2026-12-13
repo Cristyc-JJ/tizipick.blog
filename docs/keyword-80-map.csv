@@ -1,0 +1,90 @@
+group,keyword,tier,search_intent,primary_page,page_status,internal_link_target,conflict_note
+01-核心高转化,梯子推荐,一级核心词,综合选购决策,/,已有页面优化,/tizi/,全站第一核心词由首页主承接
+01-核心高转化,机场推荐,二级核心词,机场服务筛选,/airports/recommend/,已有页面,/airports/,由机场推荐专题页主承接
+01-核心高转化,翻墙机场推荐,二级核心词,机场对比选择,/airports/recommend/,已有页面,/plans/,辅助词归入机场推荐专题
+01-核心高转化,VPN 推荐,二级核心词,梯子与VPN对比选型,/articles/new-05-airport-vs-vpn-differences/,新增文章,/tizi/,通过对比型文章承接不与首页冲突
+01-核心高转化,稳定梯子推荐,二级核心词,高稳定性梯子筛选,/tizi/stable/,已有页面,/lines/,由稳定梯子专题主承接
+01-核心高转化,稳定机场推荐,辅助关键词,稳定机场查询,/tizi/stable/,已有页面,/airports/,合并至稳定专题避免内耗
+01-核心高转化,高速梯子推荐,二级核心词,高速低延迟梯子筛选,/tizi/stable/,已有页面,/articles/new-12-peak-hour-stability-judgement/,与晚高峰判断文章联动
+01-核心高转化,高速机场推荐,辅助关键词,高速机场查询,/lines/,已有页面,/airports/,归入线路图鉴与品牌档案
+01-核心高转化,节点推荐,辅助关键词,海外节点选择,/lines/,已有页面,/articles/lt-25-region-count-vs-usable-nodes/,归入线路与节点专题
+01-核心高转化,翻墙软件推荐,辅助关键词,客户端软件选择,/devices/,已有页面,/clients/,由设备适配与客户端专题承接
+01-核心高转化,付费梯子推荐,二级核心词,付费稳定梯子选购,/buying-route/,已有页面,/plans/,由选购路线专题承接
+01-核心高转化,付费机场推荐,辅助关键词,付费机场对比,/plans/,已有页面,/airports/,归入套餐账本
+01-核心高转化,科学上网推荐,二级核心词,合规跨境访问入门,/tizi/guide/,已有页面,/articles/new-02-beginner-tizi-airport-vpn-guide/,由选购指南专题承接
+02-年度时效,2026 梯子推荐,二级核心词,2026年度梯子选购,/tizi/2026/,已有页面,/articles/new-01-2026-2027-tizi-complete-guide/,由2026专题页主承接
+02-年度时效,2026 机场推荐,辅助关键词,2026年度机场筛选,/tizi/2026/,已有页面,/airports/recommend/,与2026专题合并承接
+02-年度时效,最新机场推荐,长尾词,近期核验可用机场,/updates/,已有页面,/airports/,由资料更新页体现时效核验
+02-年度时效,最新翻墙节点,长尾词,最新可用节点核对,/updates/,已有页面,/subscriptions/,归入资料更新与订阅管理
+02-年度时效,2026 稳定机场,长尾词,2026稳定机场筛选,/tizi/stable/,已有页面,/airports/bianyuan-jiedian/,归入稳定梯子专题
+02-年度时效,每日最新节点,长尾词,订阅自动更新机制,/subscriptions/,已有页面,/articles/lt-39-evaluating-node-count-changes/,引导理解订阅自动更新而非静态节点
+02-年度时效,长期稳定机场,三级长尾词,长期使用风控与选型,/articles/new-24-anti-runaway-airport-checklist/,新增文章,/tizi/2027/,由防跑路与长期选型文章承接
+02-年度时效,长期稳定梯子,三级长尾词,长期主力+备用规划,/tizi/2027/,已有页面,/articles/new-24-anti-runaway-airport-checklist/,归入2027长期规划专题
+02-年度时效,老牌机场推荐,长尾词,成熟品牌档案核验,/airports/,已有页面,/articles/pillar-02-12-brands-verification-index/,归入12家品牌档案库
+02-年度时效,新开稳定机场,长尾词,新接入品牌试错方法,/articles/lt-41-why-verify-monthly-first/,已有文章,/buying-route/,归入月付试错决策文章
+02-年度时效,2026 科学上网指南,长尾词,2026完整入门指南,/articles/new-01-2026-2027-tizi-complete-guide/,新增文章,/tizi/guide/,由新增完整指南承接
+03-专线架构,IPLC 专线机场,三级长尾词,IPLC原理与品牌查询,/articles/new-09-iplc-dedicated-airport-guide/,新增文章,/lines/,由IPLC专线独立文章主承接
+03-专线架构,IEPL 专线机场,三级长尾词,IEPL与IPLC差异对比,/articles/new-10-iepl-vs-iplc-architecture/,新增文章,/lines/,由IEPL对比独立文章主承接
+03-专线架构,专线机场推荐,辅助关键词,专线品牌筛选,/lines/,已有页面,/airports/bianyuan-jiedian/,归入线路图鉴
+03-专线架构,BGP 中继机场,长尾词,BGP三网中转原理,/articles/new-11-bgp-transit-vs-direct-airports/,新增文章,/lines/,由BGP中转独立文章主承接
+03-专线架构,内网专线节点,长尾词,内网专线与公网差异,/articles/new-09-iplc-dedicated-airport-guide/,新增文章,/articles/lt-27-understanding-iplc-iepl-labels/,合并至IPLC专线文章
+03-专线架构,高 SLA 机场,长尾词,双入口冗余与高可用,/airports/shandianshu/,已有页面,/articles/new-12-peak-hour-stability-judgement/,归入双入口冗余与晚高峰专题
+03-专线架构,晚高峰稳定机场,辅助关键词,晚高峰(20-23点)表现,/articles/new-12-peak-hour-stability-judgement/,新增文章,/tizi/stable/,由晚高峰稳定性独立文章主承接
+03-专线架构,晚高峰稳定梯子,三级长尾词,晚高峰延迟丢包判断,/articles/new-12-peak-hour-stability-judgement/,新增文章,/tizi/stable/,合并至晚高峰文章
+03-专线架构,跨境专线推荐,辅助关键词,商业跨境专线对比,/articles/new-21-cross-border-ecommerce-vs-airport/,新增文章,/lines/,归入跨境电商专线文章
+03-专线架构,全专线机场,长尾词,全线IPLC品牌筛选,/airports/bianyuan-jiedian/,已有页面,/airports/jilianyun/,归入全线IPLC品牌档案
+03-专线架构,双负载机场,长尾词,双入口冗余架构,/articles/lt-28-identifying-bgp-plus-dedicated/,已有文章,/airports/shandianshu/,归入BGP+专线组合文章
+04-价格形态,便宜梯子推荐,三级长尾词,低预算梯子筛选,/tizi/cheap/,已有页面,/articles/new-06-cheap-tizi-value-judgement/,由便宜梯子专题主承接
+04-价格形态,便宜机场推荐,辅助关键词,低价月付套餐筛选,/articles/new-06-cheap-tizi-value-judgement/,新增文章,/plans/,由低价套餐判断文章承接
+04-价格形态,性价比机场推荐,辅助关键词,高性价比综合评估,/tizi/value/,已有页面,/plans/,由高性价比专题主承接
+04-价格形态,高性价比机场,三级长尾词,单位有效流量成本对比,/tizi/value/,已有页面,/articles/pillar-03-plan-cost-and-traffic-math/,归入高性价比专题
+04-价格形态,月付机场推荐,长尾词,低风险月付套餐筛选,/articles/new-07-monthly-vs-longer-billing-cycles/,新增文章,/plans/,由月付推荐独立文章主承接
+04-价格形态,按量计费机场,长尾词,按量与不限时计费对比,/articles/new-08-unlimited-time-vs-pay-as-you-go/,新增文章,/plans/,由按量计费独立文章主承接
+04-价格形态,不限时流量机场,长尾词,永久不限时流量包筛选,/articles/new-08-unlimited-time-vs-pay-as-you-go/,新增文章,/airports/bianyuan-jiedian/,与按量计费文章联合承接
+04-价格形态,免费试用机场,长尾词,试用与退款边界识别,/articles/lt-12-refund-window-vs-free-trial/,已有文章,/buying-route/,归入退款与试用边界文章
+04-价格形态,一元机场,长尾词,极低价套餐风险警示,/articles/new-06-cheap-tizi-value-judgement/,新增文章,/tizi/cheap/,在低价判断文章中客观剖析超售风险
+04-价格形态,高端机场推荐,长尾词,全线IPLC专线高稳定性,/airports/bianyuan-jiedian/,已有页面,/lines/,归入边缘节点等全线IPLC品牌
+04-价格形态,大流量机场推荐,长尾词,300GB-1TB大流量套餐,/airports/sujie/,已有页面,/plans/,归入速界/极连云等大流量档位
+04-价格形态,永久流量机场,长尾词,永不过期流量包对比,/articles/lt-05-onetime-vs-recurring-traffic/,已有文章,/articles/new-08-unlimited-time-vs-pay-as-you-go/,归入不限时流量包专题
+04-价格形态,机场套餐价格对比,三级长尾词,五周期价格同口径对比,/plans/,已有页面,/compare/,由套餐账本页主承接
+05-客户端生态,Clash 机场推荐,三级长尾词,Clash/Mihomo兼容机场,/articles/new-13-clash-subscription-selection-guide/,新增文章,/clients/clash-verge-rev/,由Clash订阅指南主承接
+05-客户端生态,小火箭机场推荐,辅助关键词,iOS小火箭兼容机场,/articles/new-14-shadowrocket-node-import-guide/,新增文章,/clients/shadowrocket/,由小火箭导入教程承接
+05-客户端生态,小火箭节点推荐,三级长尾词,iPhone节点导入配置,/clients/shadowrocket/,已有页面,/articles/new-14-shadowrocket-node-import-guide/,由Shadowrocket专题页承接
+05-客户端生态,Shadowrocket 节点推荐,辅助关键词,Shadowrocket订阅配置,/clients/shadowrocket/,已有页面,/articles/lt-37-iphone-subscription-checklist/,合并至Shadowrocket专题
+05-客户端生态,Sing-box 机场,长尾词,sing-box通用订阅配置,/articles/new-15-sing-box-subscription-and-client-guide/,新增文章,/clients/sing-box/,由sing-box独立文章承接
+05-客户端生态,Surge 机场推荐,长尾词,macOS/iOS高级规则客户端,/articles/lt-34-same-sub-different-client-views/,已有文章,/devices/,归入订阅与四端兼容文章
+05-客户端生态,V2rayN 机场推荐,长尾词,Windows端v2rayN配置,/articles/new-16-v2rayn-pc-tizi-configuration-guide/,新增文章,/clients/v2rayn/,由v2rayN教程文章主承接
+05-客户端生态,Quantumult X 节点,长尾词,iOS分流规则客户端,/articles/lt-37-iphone-subscription-checklist/,已有文章,/devices/,归入iPhone订阅核对清单
+05-客户端生态,全平台翻墙软件,长尾词,四端开源客户端矩阵,/devices/,已有页面,/articles/pillar-07-device-subscription-matrix/,由设备适配矩阵主承接
+05-客户端生态,客户端一键导入,长尾词,订阅链接导入与排障,/subscriptions/,已有页面,/articles/lt-33-subscription-vs-signup-links/,由订阅管理页主承接
+05-客户端生态,电脑梯子推荐,二级核心词,Windows/macOS电脑端方案,/articles/new-04-pc-tizi-windows-macos-guide/,新增文章,/devices/,由电脑梯子推荐独立文章主承接
+06-AI流媒体,ChatGPT 专用机场,三级长尾词,OpenAI访问地区与稳定性,/articles/new-17-chatgpt-dedicated-airport-selection/,新增文章,/airports/bianyuan-jiedian/,由ChatGPT专题文章主承接
+06-AI流媒体,Netflix 解锁机场,长尾词,流媒体片库解锁地区核对,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,新增文章,/airports/liulianyun/,由流媒体专题文章主承接
+06-AI流媒体,流媒体机场推荐,辅助关键词,4K流媒体与倍率控制,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,新增文章,/plans/,归入流媒体专题文章
+06-AI流媒体,TikTok 直播专线,长尾词,TikTok地区与网络要求,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,新增文章,/lines/,归入流媒体与TikTok指南
+06-AI流媒体,Disney+ 解锁节点,长尾词,Disney+地区节点选择,/articles/lt-46-reading-streaming-unlock-claims/,已有文章,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,归入流媒体解锁文章
+06-AI流媒体,Claude 专用代理,长尾词,Anthropic Claude连接要求,/articles/new-18-claude-proxy-configuration-guide/,新增文章,/articles/new-17-chatgpt-dedicated-airport-selection/,由Claude专用代理文章主承接
+06-AI流媒体,YouTube 4K 机场,长尾词,4K视频流量预算与专线,/articles/lt-07-choosing-tier-by-monthly-usage/,已有文章,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,归入流量估算与流媒体文章
+06-AI流媒体,原生 IP 机场,长尾词,原生IP与机房IP区别,/articles/lt-26-reading-node-region-codes/,已有文章,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,归入节点命名与流媒体指南
+06-AI流媒体,外服流媒体节点,长尾词,海外流媒体节点配置,/articles/new-19-streaming-netflix-disney-youtube-tiktok-guide/,新增文章,/devices/,合并至流媒体指南
+06-AI流媒体,AI 工具网络加速,长尾词,ChatGPT/Gemini/Claude加速,/articles/new-17-chatgpt-dedicated-airport-selection/,新增文章,/knowledge/scenarios/,由AI网络加速专题承接
+07-外贸跨境,外贸 VPN 推荐,辅助关键词,外贸办公网络方案选型,/articles/new-20-foreign-trade-vpn-and-work-guide/,新增文章,/buying-route/,由外贸VPN独立文章主承接
+07-外贸跨境,跨境电商专线,长尾词,亚马逊与独立站网络区分,/articles/new-21-cross-border-ecommerce-vs-airport/,新增文章,/articles/new-20-foreign-trade-vpn-and-work-guide/,由跨境电商专线文章主承接
+07-外贸跨境,亚马逊运营代理,长尾词,店铺防关联与静态环境说明,/articles/new-21-cross-border-ecommerce-vs-airport/,新增文章,/buying-route/,明确区分共享机场与独立静态IP
+07-外贸跨境,独立站节点推荐,长尾词,独立站后台运维网络配置,/articles/new-21-cross-border-ecommerce-vs-airport/,新增文章,/airports/bianyuan-jiedian/,归入跨境电商文章
+07-外贸跨境,跨境专线机场,长尾词,跨境办公专线架构选择,/articles/new-20-foreign-trade-vpn-and-work-guide/,新增文章,/lines/,归入外贸办公文章
+07-外贸跨境,海外办公梯子,长尾词,远程开发与SaaS协作配置,/articles/lt-44-cross-border-work-checklist/,已有文章,/articles/new-20-foreign-trade-vpn-and-work-guide/,归入跨境办公核对文章
+07-外贸跨境,外贸翻墙软件,长尾词,外贸桌面端安全客户端,/articles/new-20-foreign-trade-vpn-and-work-guide/,新增文章,/devices/,合并至外贸办公指南
+07-外贸跨境,防关联代理机场,长尾词,防关联需求与机场边界,/articles/new-21-cross-border-ecommerce-vs-airport/,新增文章,/disclaimer/,如实说明共享机场不适合多店防关联
+07-外贸跨境,多设备外贸节点,长尾词,团队多终端并发限制核对,/articles/lt-13-checking-concurrent-device-limit/,已有文章,/compare/,归入多设备限制文章
+07-外贸跨境,企业翻墙专线,长尾词,企业合规网络与专线差异,/articles/new-21-cross-border-ecommerce-vs-airport/,新增文章,/lines/,归入跨境专线对比文章
+08-评测排行,机场评测,辅助关键词,12家品牌客观评测体系,/reviews/,已有页面,/articles/new-22-what-to-check-in-airport-reviews/,由品牌评测页与评测标准文章承接
+08-评测排行,机场排行榜,二级核心词,非虚构评分的榜单解读,/tizi/,已有页面,/articles/new-23-how-to-read-tizi-rankings/,由梯子/机场排行榜解读承接
+08-评测排行,梯子排行榜,二级核心词,梯子推荐与筛选排行方法,/tizi/,已有页面,/articles/new-23-how-to-read-tizi-rankings/,由梯子推荐总览+排行榜解读承接
+08-评测排行,晚高峰测速,长尾词,晚高峰延迟抖动实测方法,/articles/new-12-peak-hour-stability-judgement/,新增文章,/diagnostics/,归入晚高峰判断文章
+08-评测排行,机场测速横评,长尾词,客观横评维度与防伪,/articles/new-22-what-to-check-in-airport-reviews/,新增文章,/compare/,由机场评测标准文章主承接
+08-评测排行,靠谱机场排行,长尾词,透明度与靠谱度核查,/articles/new-24-anti-runaway-airport-checklist/,新增文章,/airports/,归入防跑路与靠谱判断文章
+08-评测排行,稳定梯子横评,长尾词,稳定维度横向比较方法,/compare/,已有页面,/tizi/stable/,由品牌横向对比工具承接
+08-评测排行,防跑路机场,长尾词,跑路风险识别与月付策略,/articles/new-24-anti-runaway-airport-checklist/,新增文章,/buying-route/,由防跑路机场独立文章主承接
+08-评测排行,高分机场榜单,长尾词,理性看待榜单评分体系,/articles/new-23-how-to-read-tizi-rankings/,新增文章,/tizi/,由排行榜解读文章拆解评分陷阱
+08-评测排行,测速跑分推荐,长尾词,跑分截图真实性辨别,/articles/new-22-what-to-check-in-airport-reviews/,新增文章,/articles/lt-29-does-line-type-equal-speed/,归入评测标准与线路认知文章

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="光年梯 官方品牌标识">
+  <defs>
+    <linearGradient id="bg-guangnianti" x1="6" y1="6" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="url(#bg-guangnianti)"/>
+  <rect x="4.75" y="4.75" width="110.5" height="110.5" rx="25.25" stroke="#BAE6FD" stroke-opacity="0.38" stroke-width="1.5"/>
+  <path d="M30 68H48V52H66V36H88" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 42L78 24" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/><circle cx="88" cy="36" r="5" fill="#38BDF8"/>
+  <text x="60" y="101" text-anchor="middle" fill="#FFFFFF" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">光年梯</text>
+</svg>

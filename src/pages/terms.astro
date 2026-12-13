@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="服务条款 | 梯子优选"
+  description="梯子优选（tizipick.blog）网站使用条款与内容规范说明。"
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '服务条款' }]} />
+      <div class="prose" style="max-width:76ch;">
+        <h1>服务条款</h1>
+        <p>访问与使用梯子优选（tizipick.blog）即表示您同意遵守以下基本使用条款：</p>
+        <ul>
+          <li>本站提供的内容属于网络技术科普、客户端配置教程与公开品牌资料整理，仅供学习、科研与合规跨境信息检索参考。</li>
+          <li>用户在使用任何第三方网络服务或开源客户端时，应自觉遵守所在国家及地区的法律法规。</li>
+          <li>未经许可，不得批量镜像抓取本站原创文章正文或原创品牌标识资产。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
